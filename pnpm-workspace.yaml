@@ -8,3 +8,9 @@ allowBuilds:
 overrides:
   "@rolldown/binding-wasm32-wasi>@emnapi/core": "^1.11.3"
   "@rolldown/binding-wasm32-wasi>@emnapi/runtime": "^1.11.3"
+  # Dependabot #22 #29 (minimatch) and #23 (basic-ftp), dev tools only. linkinator 8.1.0 asks for
+  # glob ^13 (minimatch 10), and pac-proxy-agent pins get-uri 8.0.1 (basic-ftp 5). linkinator
+  # only calls glob(path); basic-ftp 6 only changes an FTP default we never use. Drop each once
+  # its parent ships a release on the fixed line.
+  "linkinator>glob": "^14.0.6"
+  "get-uri>basic-ftp": "^6.2.4"

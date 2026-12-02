@@ -4,16 +4,19 @@ import { site } from "../config.ts";
 import Page from "../layouts/Page.astro";
 import { personSchema } from "../lib/schema.ts";
 
-const projects = [
+type ProjectLink = { href: string; label: string };
+
+const projects: { name: string; body: string; stack: string[]; links?: ProjectLink[] }[] = [
+  {
+    name: "Zapitch: a TV player built for the remote",
+    body: "An open-source media player for Android TV and Google TV. It connects to the provider you already pay for and comes with no channels. Profiles, a programme guide, movies and shows with resume, and sign-in typed from your phone with a QR code. Your login is encrypted with the device's keystore, and there's no analytics.",
+    stack: ["Kotlin", "Android TV", "GPL-3.0"],
+    links: [{ href: "https://github.com/asndiallo/zapitch", label: "Zapitch code on GitHub" }],
+  },
   {
     name: "YoBool: where luggage space meets community",
     body: "A peer-to-peer platform for sharing spare luggage space. Think Airbnb, but for your suitcase's empty space. I built the backend with Rails 7 in API mode, plus authentication, access control, Stripe Connect payments, and the React Native app.",
     stack: ["Ruby on Rails", "PostgreSQL", "React Native", "Docker"],
-  },
-  {
-    name: "AIclinix: AI for healthcare",
-    body: "A Rails app that helps healthcare professionals with AI-assisted diagnostics.",
-    stack: ["Ruby on Rails", "PostgreSQL", "Machine learning"],
   },
   {
     name: "IntelliAPI: making ML models accessible",
@@ -22,7 +25,11 @@ const projects = [
   },
 ];
 
-const earlier = [
+const earlier: { name: string; body: string; links?: ProjectLink[] }[] = [
+  {
+    name: "AIclinix: AI for healthcare",
+    body: "A Rails app that helps healthcare professionals with AI-assisted diagnostics.",
+  },
   {
     name: "Isa's African Hair Braiding",
     body: "Website, local search setup, and online booking for a braiding salon in Savannah, Georgia.",
@@ -46,7 +53,7 @@ const earlier = [
 
 <Page
   title="Assane Diallo, software engineer: Rails, Node.js, Python"
-  description="Software engineer with a Master's in Data Engineering & AI. Ruby on Rails, Node.js, Python, PostgreSQL, and React Native projects."
+  description="Software engineer with a Master's in Data Engineering & AI. Ruby on Rails, Node.js, Python, PostgreSQL, React Native and Kotlin projects."
   h1="Engineering work"
   lead="I'm a software engineer who loves building robust APIs and scaling systems, and occasionally dabbles in AI. I have a Master's in Data Engineering & AI, and these days I'm all about making apps that don't break when users do unexpected things."
   ogType="profile"
@@ -69,6 +76,15 @@ const earlier = [
                 <li class="rounded-full bg-wash px-3 py-0.5 text-sm">{s}</li>
               ))}
             </ul>
+            {p.links && (
+              <ul class="mt-4 space-y-1">
+                {p.links.map((l) => (
+                  <li>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </article>
         ))
       }
@@ -83,13 +99,15 @@ const earlier = [
           <article class="measure">
             <h3>{p.name}</h3>
             <p class="mt-1 text-muted">{p.body}</p>
-            <ul class="mt-2 space-y-1">
-              {p.links.map((l) => (
-                <li>
-                  <Link href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
+            {p.links && (
+              <ul class="mt-2 space-y-1">
+                {p.links.map((l) => (
+                  <li>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </article>
         ))
       }

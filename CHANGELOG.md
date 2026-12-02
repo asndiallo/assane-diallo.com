@@ -11,6 +11,8 @@ merge date.
 
 ### Added
 
+- `/engineering/`: Zapitch, an open-source Android TV media player, leads "Some things I've
+  built" with a link to its code; AIclinix moves to "Earlier projects".
 - Cloudflare free-plan review, logged in DOMAIN-SETUP.md: Certificate Transparency Monitoring,
   Speed Brain, 0-RTT, email notifications, DMARC at `p=quarantine; pct=25`, and why there is
   no CAA record.
@@ -182,6 +184,10 @@ merge date.
 
 ### Fixed
 
+- Link check: a 429 (Too Many Requests) is now a warning, not a failure. LinkedIn rate-limits
+  CI runners because its link is on every page, which failed `develop` at random.
+- Home services and auto repair guides (EN and FR): the "automated calls and texts" citation
+  points at Google's current article (7690269); the old ID only worked through a redirect.
 - Guides (EN and FR): on tablets and desktops, "Directions" no longer spills out of its button
   in the listing drawing, which gets a wider column (22rem, side by side from `md`).
 - Home hero: each search is now typed into the search box (with a caret), then the listing
@@ -194,6 +200,9 @@ merge date.
 - Client work: every card in the first row loads eagerly (Djidiawax was lazy but above the
   fold on desktop); the main image on client work and case study pages gets
   `fetchpriority="high"`.
+- Dev tools: 5 Dependabot advisories closed (minimatch, glob, basic-ftp; none ship in the
+  site). Lighthouse's Sentry updated within range; scoped pnpm overrides move linkinator to
+  glob 14 and get-uri to basic-ftp 6 until their parents catch up.
 
 ## 2026-10-25
 
