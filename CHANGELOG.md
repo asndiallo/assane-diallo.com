@@ -11,6 +11,8 @@ merge date.
 
 ### Added
 
+- `/engineering/`: Zapitch, an open-source Android TV media player, leads "Some things I've
+  built" with a link to its code; AIclinix moves to "Earlier projects".
 - Cloudflare free-plan review, logged in DOMAIN-SETUP.md: Certificate Transparency Monitoring,
   Speed Brain, 0-RTT, email notifications, DMARC at `p=quarantine; pct=25`, and why there is
   no CAA record.
