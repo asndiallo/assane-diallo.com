@@ -191,6 +191,9 @@ merge date.
 - Client work: every card in the first row loads eagerly (Djidiawax was lazy but above the
   fold on desktop); the main image on client work and case study pages gets
   `fetchpriority="high"`.
+- Dev tools: 5 Dependabot advisories closed (minimatch, glob, basic-ftp; none ship in the
+  site). Lighthouse's Sentry updated within range; scoped pnpm overrides move linkinator to
+  glob 14 and get-uri to basic-ftp 6 until their parents catch up.
 
 ## 2026-10-25
 
