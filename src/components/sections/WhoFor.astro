@@ -1,12 +1,16 @@
 ---
 import { type Dictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
+import { entryPath, getLocalized } from "../../lib/content.ts";
 import Section from "../Section.astro";
 
 interface Props {
   t: Dictionary;
   locale: Locale;
 }
+const { locale } = Astro.props;
 const { whoFor } = Astro.props.t.home;
+// Each business-type page linked straight from home: the strongest page passes them weight.
+const verticals = await getLocalized("verticals", locale);
 ---
 
 <Section id="who" heading={whoFor.h2}>
@@ -22,6 +26,20 @@ const { whoFor } = Astro.props.t.home;
     }
   </ul>
   <p class="mt-8">
-    <a href={staticRoutes.verticals[Astro.props.locale]}>{whoFor.verticalsLink}</a>
+    <a href={staticRoutes.verticals[locale]}>{whoFor.verticalsLink}</a>
   </p>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {
+      verticals.map((entry) => (
+        <li>
+          <a
+            href={entryPath("verticals", entry)}
+            class="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-3.5 text-sm font-medium no-underline transition-colors hover:border-brand"
+          >
+            {entry.data.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </Section>
