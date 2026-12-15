@@ -1,19 +1,28 @@
 ---
+import Check from "./Check.astro";
 import TodoText from "./TodoText.astro";
 
-/** A list with the site's round brand bullets. Any "[TODO: …]" in an item shows as a placeholder. */
+/**
+ * A list with the site's markers: round brand dots, or check marks for promises and inclusions.
+ * Any "[TODO: …]" in an item shows as a placeholder.
+ */
 interface Props {
   items: readonly string[];
+  marker?: "dot" | "check";
   class?: string;
 }
-const { items, class: className } = Astro.props;
+const { items, marker = "dot", class: className } = Astro.props;
 ---
 
 <ul class:list={["space-y-3", className]}>
   {
     items.map((item) => (
       <li class="flex gap-3">
-        <span aria-hidden="true" class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+        {marker === "check" ? (
+          <Check class="mt-1 h-5 w-5" />
+        ) : (
+          <span aria-hidden="true" class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+        )}
         <span>
           <TodoText text={item} />
         </span>

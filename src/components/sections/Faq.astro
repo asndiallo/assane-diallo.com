@@ -1,29 +1,36 @@
 ---
 import Section from "../Section.astro";
 
-/** Questions and answers as an accordion: the home page's, or a business type's own. */
+/**
+ * Questions and answers as an accordion: the home page's, or a business type's own.
+ * An optional "aside" slot sits beside the questions on wide screens, and below them on phones.
+ */
 interface Props {
   heading: string;
   items: readonly { q: string; a: string; lang?: string | undefined }[];
   id?: string;
 }
 const { heading, items, id = "faq" } = Astro.props;
+const aside = Astro.slots.has("aside");
 ---
 
 <Section id={id} heading={heading}>
-  <div class="measure mt-8 divide-y divide-line border-y border-line">
-    {
-      items.map((item) => (
-        <details class="group py-4" lang={item.lang}>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-lg [&::-webkit-details-marker]:hidden">
-            {item.q}
-            <span aria-hidden="true" class="text-2xl leading-none text-brand transition-transform group-open:rotate-45">
-              +
-            </span>
-          </summary>
-          <p class="mt-3 text-muted">{item.a}</p>
-        </details>
-      ))
-    }
+  <div class:list={["mt-8", aside && "grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16"]}>
+    <div class="measure divide-y divide-line border-y border-line">
+      {
+        items.map((item) => (
+          <details class="group py-4" lang={item.lang}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-lg [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <span aria-hidden="true" class="text-2xl leading-none text-brand transition-transform group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+    {aside && <aside><slot name="aside" /></aside>}
   </div>
 </Section>

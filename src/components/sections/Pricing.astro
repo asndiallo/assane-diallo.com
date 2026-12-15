@@ -1,6 +1,7 @@
 ---
 import { pricing } from "../../config.ts";
 import type { Dictionary } from "../../i18n/index.ts";
+import Check from "../Check.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import PackagePreview from "../PackagePreview.astro";
 import Section from "../Section.astro";
@@ -10,7 +11,6 @@ interface Props {
 }
 const { t } = Astro.props;
 const { pricing: copy, services } = t.home;
-const check = "m5 12.5 4.5 4.5L19 7.5";
 ---
 
 <Section id="pricing" heading={copy.h2} band="wash">
@@ -100,9 +100,7 @@ const check = "m5 12.5 4.5 4.5L19 7.5";
                   <ul class="mt-2 space-y-2 text-sm">
                     {list.items.map((label) => (
                       <li class="flex gap-2">
-                        <svg aria-hidden="true" class="mt-0.5 h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <path d={check} />
-                        </svg>
+                        <Check class="mt-0.5 h-4 w-4" />
                         {label}
                       </li>
                     ))}
