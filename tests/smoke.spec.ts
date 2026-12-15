@@ -168,6 +168,46 @@ test("every page except /engineering/ exists in English and French", async ({ pa
   }
 });
 
+test("sitemap hreflang matches each page's own hreflang tags, x-default included", async ({
+  page,
+}) => {
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  for (const [, loc = "", body = ""] of xml.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)) {
+    const fromSitemap = [...body.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)]
+      .map((m) => `${m[1]} ${m[2]}`)
+      .sort();
+    await page.goto(new URL(loc).pathname);
+    const fromPage = (
+      await page
+        .locator('link[rel="alternate"][hreflang]')
+        .evaluateAll((links) =>
+          links.map((l) => `${l.getAttribute("hreflang")} ${l.getAttribute("href")}`),
+        )
+    ).sort();
+    expect(fromSitemap, loc).toEqual(fromPage);
+  }
+});
+
+test("home links straight to every business-type page", async ({ page }) => {
+  const paths = await sitemapPaths(page);
+  for (const [home, prefix] of [
+    ["/", "/for/"],
+    ["/fr/", "/fr/pour/"],
+  ] as const) {
+    const types = paths.filter(
+      (p) => /^\/(fr\/pour|for)\/[^/]+\/$/.test(p) && p.startsWith(prefix),
+    );
+    expect(types.length, home).toBeGreaterThan(0);
+    await page.goto(home);
+    for (const path of types) {
+      await expect(
+        page.locator(`main a[href="${path}"]`).first(),
+        `${home} → ${path}`,
+      ).toBeAttached();
+    }
+  }
+});
+
 test("language switch links to the same page in the other language", async ({ page }) => {
   await page.goto("/work/isa-african-hair-braiding/");
   await page.getByRole("link", { name: "Lire cette page en français" }).click();

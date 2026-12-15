@@ -11,6 +11,13 @@ merge date.
 
 ### Added
 
+- Technical SEO quick wins: the home page's "Who this is for" section links each business-type
+  page directly. Guides and case studies get `datePublished` in their Article markup, from a
+  `published` date in the frontmatter (taken from git history: guides 2026-11-12, case studies
+  2026-10-18). The `/for/`, `/work/` and `/resources/` hubs, the checklist and the review link
+  page get a `BreadcrumbList`. The sitemap lists `x-default` like each page's own hreflang tags,
+  and a smoke test now checks that the two match.
+
 - `/engineering/`: Zapitch, an open-source Android TV media player, leads "Some things I've
   built" with a link to its code; AIclinix moves to "Earlier projects".
 - Cloudflare free-plan review, logged in DOMAIN-SETUP.md: Certificate Transparency Monitoring,
