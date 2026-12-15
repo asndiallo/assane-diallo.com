@@ -5,6 +5,7 @@ vertical: braiding-salons
 summary: "Claimed and fixed the salon's Google profile, built a fast website, and set up free booking alerts. 450 calls from her Google profile in 3 months."
 highlight: "450 calls from her Google profile in 3 months."
 consent: true
+published: 2026-10-18
 disclosure: "Disclosure: Isa, the owner, is my cousin."
 resultsNote: 'Her Google profile had never been claimed, so there''s no "before" number to compare. These are totals for the last 3 months, not a before-and-after.'
 website: https://isabraiding.com/

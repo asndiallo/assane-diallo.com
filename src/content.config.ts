@@ -103,6 +103,8 @@ const guides = defineCollection({
       label: z.string().max(30),
       h1: z.string(),
       lead: z.string(),
+      /** The day the guide went live (from git history, never guessed): Article datePublished. */
+      published: z.coerce.date(),
       /** Last date every claim was checked against its source (yearly, or when Google changes). */
       reviewed: z.coerce.date(),
       /** "In 30 seconds": the 3 to 5 actions that matter most, shown above the guide. */

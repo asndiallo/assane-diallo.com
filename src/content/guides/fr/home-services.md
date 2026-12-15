@@ -5,6 +5,7 @@ label: Guide services à domicile
 description: "Ce que voient les clients sur Google, Maps et l'IA avant d'appeler un plombier, un climaticien ou une entreprise de ménage, et quoi corriger d'abord."
 h1: Comment recevoir l'appel quand quelque chose tombe en panne
 lead: Quand la clim lâche ou qu'un tuyau éclate, les gens cherchent sur leur téléphone, appellent l'un des premiers noms et engagent celui qui décroche. Ce guide montre ce qu'ils voient et ce que vous pouvez corriger vous-même, presque tout en un après-midi.
+published: 2026-11-12
 reviewed: 2026-11-12
 summary:
   - Soyez propriétaire de votre fiche Google, masquez votre adresse si les clients ne viennent pas chez vous, et n'indiquez que les villes que vous couvrez vraiment.

@@ -11,7 +11,7 @@ interface Props {
   entry: CollectionEntry<"guides">;
 }
 const { entry } = Astro.props;
-const { title, description, h1, lead, reviewed, draft, summary, listing } = entry.data;
+const { title, description, h1, lead, published, reviewed, draft, summary, listing } = entry.data;
 const locale = entryLocale(entry);
 const t = getDictionary(locale);
 const { Content, headings } = await render(entry);
@@ -27,9 +27,15 @@ const reviewedText = reviewed.toLocaleDateString(locale, { dateStyle: "long", ti
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-label");
 
 const guidePath = entryPath("guides", entry);
-const article = articleSchema({ headline: h1, description, path: guidePath, locale, dateModified: reviewed });
-const breadcrumbs = breadcrumbSchema([
-  { name: t.caseStudy.home, path: staticRoutes.home[locale] },
+const article = articleSchema({
+  headline: h1,
+  description,
+  path: guidePath,
+  locale,
+  datePublished: published,
+  dateModified: reviewed,
+});
+const breadcrumbs = breadcrumbSchema(locale, [
   { name: t.guide.types, path: staticRoutes.verticals[locale] },
   { name: vertical.data.name, path: verticalUrl },
   { name: h1, path: guidePath },
