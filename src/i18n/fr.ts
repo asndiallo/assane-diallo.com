@@ -377,12 +377,10 @@ export const fr: Dictionary = {
     home: "Accueil",
   },
   vertical: {
-    more: "Voir",
-    prices: "les tarifs",
-    and: "et",
-    how: "le fonctionnement",
-    orMessage: ", ou envoyez-moi le nom de votre entreprise.",
+    closing:
+      "Envoyez-moi le nom de votre entreprise sur WhatsApp. Je vous donne les trois corrections prioritaires, même si vous ne travaillez pas avec moi ensuite.",
     guide: "Guide gratuit :",
+    guideLabel: "Guide gratuit",
     guideLink: "Lire le guide : quoi corriger sur Google, Maps et ChatGPT",
   },
   guide: {
@@ -434,7 +432,6 @@ export const fr: Dictionary = {
       `Aucune garantie de classement. Personne ne peut honnêtement en promettre, et le référencement prend en général plusieurs mois.`,
     ],
     moreLabel: "Mon travail, et où me trouver",
-    engineering: `Vous cherchez mon travail d'ingénieur${nb}?`,
     engineeringLink: "Voir mes projets (en anglais)",
   },
   thanks: {

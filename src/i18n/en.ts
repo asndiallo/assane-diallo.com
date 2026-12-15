@@ -385,12 +385,11 @@ export const en = {
     home: "Home",
   },
   vertical: {
-    more: "See",
-    prices: "prices",
-    and: "and",
-    how: "how it works",
-    orMessage: ", or message me with your business name.",
+    /** Closing band: the free check-up promise from the steps, said once more. */
+    closing:
+      "Send me your business name on WhatsApp. I'll tell you the top three fixes, even if you don't hire me.",
     guide: "Free guide:",
+    guideLabel: "Free guide",
     guideLink: "Read the guide: what to fix on Google, Maps and ChatGPT",
   },
   guide: {
@@ -442,7 +441,6 @@ export const en = {
       "No ranking guarantees. Nobody can honestly promise one, and SEO usually takes months.",
     ],
     moreLabel: "My work, and where to find me",
-    engineering: "Looking for my software work?",
     engineeringLink: "See my engineering projects",
   },
   thanks: {
