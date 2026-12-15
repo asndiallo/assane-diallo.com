@@ -23,8 +23,7 @@ const guide = await sibling("guides", entry);
 const path = entryPath("verticals", entry);
 const jsonLd = [
   serviceSchema({ name: v.name, description: v.description, path, locale }),
-  breadcrumbSchema([
-    { name: t.caseStudy.home, path: staticRoutes.home[locale] },
+  breadcrumbSchema(locale, [
     { name: t.guide.types, path: staticRoutes.verticals[locale] },
     { name: v.name, path },
   ]),

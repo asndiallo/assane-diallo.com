@@ -2,6 +2,7 @@
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { getLocalized } from "../../lib/content.ts";
+import { breadcrumbSchema } from "../../lib/schema.ts";
 import CaseStudyCard from "../CaseStudyCard.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 
@@ -23,6 +24,7 @@ const FIRST_ROW = 3;
   lead={t.work.lead}
   locale={locale}
   alternates={staticRoutes.work}
+  jsonLd={[breadcrumbSchema(locale, [{ name: t.work.h1, path: staticRoutes.work[locale] }])]}
 >
   {
     entries.length > 0 ? (

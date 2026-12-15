@@ -1,5 +1,5 @@
 import { pricing, SITE_NAME, SITE_URL, site } from "../config.ts";
-import { type Locale, locales } from "../i18n/index.ts";
+import { getDictionary, type Locale, locales, staticRoutes } from "../i18n/index.ts";
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 const businessId = `${SITE_URL}/#business`;
@@ -104,14 +104,19 @@ export function articleSchema(a: {
   };
 }
 
-/** BreadcrumbList from root-relative paths, home first, this page last. */
+/** BreadcrumbList from root-relative paths: this locale's home page first, then `crumbs`, this page last. */
 export function breadcrumbSchema(
+  locale: Locale,
   crumbs: { name: string; path: string }[],
 ): Record<string, unknown> {
+  const all = [
+    { name: getDictionary(locale).caseStudy.home, path: staticRoutes.home[locale] },
+    ...crumbs,
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((c, i) => ({
+    itemListElement: all.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,

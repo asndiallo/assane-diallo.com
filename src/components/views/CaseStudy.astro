@@ -37,8 +37,7 @@ const article = articleSchema({
   image: ogImage,
   datePublished: published,
 });
-const breadcrumbs = breadcrumbSchema([
-  { name: t.caseStudy.home, path: staticRoutes.home[locale] },
+const breadcrumbs = breadcrumbSchema(locale, [
   { name: t.work.h1, path: staticRoutes.work[locale] },
   { name: business, path },
 ]);
