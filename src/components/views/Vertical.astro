@@ -1,11 +1,15 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getDictionary, homeAnchor, staticRoutes } from "../../i18n/index.ts";
+import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryAlternates, entryKey, entryLocale, entryPath, getLocalized, sibling } from "../../lib/content.ts";
-import { breadcrumbSchema, serviceSchema } from "../../lib/schema.ts";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../../lib/schema.ts";
+import BulletList from "../BulletList.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import ProofLine from "../ProofLine.astro";
+import Faq from "../sections/Faq.astro";
+import Pricing from "../sections/Pricing.astro";
+import Steps from "../sections/Steps.astro";
 import TodoText from "../TodoText.astro";
 
 interface Props {
@@ -27,6 +31,7 @@ const jsonLd = [
     { name: t.guide.types, path: staticRoutes.verticals[locale] },
     { name: v.name, path },
   ]),
+  faqSchema(v.faq.items),
 ];
 ---
 
@@ -55,16 +60,7 @@ const jsonLd = [
       [v.lookFor, v.setup].map((block) => (
         <section>
           <h2 class="text-3xl">{block.h2}</h2>
-          <ul class="mt-6 space-y-3">
-            {block.items.map((item) => (
-              <li class="flex gap-3">
-                <span aria-hidden="true" class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
-                <span>
-                  <TodoText text={item} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <BulletList items={block.items} class="mt-6" />
         </section>
       ))
     }
@@ -75,12 +71,34 @@ const jsonLd = [
     <p class="mt-4 text-lg"><TodoText text={v.wontDo.body} /></p>
   </section>
 
-  <section class="mt-16 rounded-2xl bg-wash p-6 sm:p-10">
-    <h2 class="text-3xl">{v.cta}</h2>
-    <p class="measure mt-4">
-      {t.vertical.more} <a href={homeAnchor(locale, "pricing")}>{t.vertical.prices}</a>{" "}
-      {t.vertical.and} <a href={homeAnchor(locale, "how")}>{t.vertical.how}</a>{t.vertical.orMessage}
-    </p>
-    <div class="mt-6"><CtaWhatsApp t={t} /></div>
-  </section>
+  {
+    // The guide's own "In 30 seconds", so the page answers the trade's first questions itself.
+    guide && (
+      <section class="measure mt-16 rounded-2xl border border-line p-6" aria-labelledby="guide-h">
+        <p class="text-sm font-semibold text-brand">{t.vertical.guide}</p>
+        <h2 id="guide-h" class="mt-1 text-2xl">{guide.data.h1}</h2>
+        <h3 class="mt-4 text-lg">{t.guide.summaryH2}</h3>
+        <ol class="mt-2 list-decimal space-y-2 pl-6">{guide.data.summary.map((item) => <li>{item}</li>)}</ol>
+        <p class="mt-4">
+          <a href={entryPath("guides", guide)}>{t.vertical.guideLink}</a>
+        </p>
+      </section>
+    )
+  }
+
+  <Fragment slot="after">
+    <Steps t={t} />
+    <Pricing t={t} />
+    <Faq heading={v.faq.h2} items={v.faq.items} />
+    <div class="container-page pb-16 sm:pb-24">
+      <section class="rounded-2xl bg-wash p-6 sm:p-10">
+        <h2 class="text-3xl">{v.cta}</h2>
+        <p class="measure mt-4">
+          {t.vertical.more} <a href="#pricing">{t.vertical.prices}</a> {t.vertical.and}{" "}
+          <a href="#how">{t.vertical.how}</a>{t.vertical.orMessage}
+        </p>
+        <div class="mt-6"><CtaWhatsApp t={t} /></div>
+      </section>
+    </div>
+  </Fragment>
 </Page>

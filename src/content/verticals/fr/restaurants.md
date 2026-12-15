@@ -23,5 +23,16 @@ setup:
 wontDo:
   h2: Ce que je ne ferai pas
   body: Je ne garantis pas de classement, et je ne touche ni à vos paiements ni à vos comptes de livraison. Votre argent reste sur vos propres comptes.
+faq:
+  h2: "Les questions des restaurateurs"
+  items:
+    - q: "Une photo de mon menu suffit-elle ?"
+      a: "Ajoutez votre menu complet dans l'éditeur de menu de Google, avec les sections, les plats, les descriptions et les prix, et mettez le même menu sur votre site, en texte. Un menu tapé sur une page est facile à lire pour Google et les assistants IA ; une photo ou un PDF l'est moins. Nommez les plats comme les clients les cherchent, avec quelques mots d'explication : « Thieboudienne (riz au poisson sénégalais) »."
+    - q: "Les applis de livraison s'affichent déjà sur ma fiche. Est-ce que je peux ajouter mon propre lien de commande ?"
+      a: "Oui. Ajoutez votre propre lien de commande, définissez-le comme préféré pour le retrait et pour la livraison, et masquez les applis de livraison que vous n'utilisez pas. Ces applications prennent une part de chaque commande ; votre propre lien garde le client, et l'argent, chez vous."
+    - q: "Que faire de mes horaires les jours fériés ?"
+      a: "Indiquez des horaires exceptionnels à l'avance, et confirmez vos horaires les jours fériés même s'ils ne changent pas. Pour une fermeture de plus de six jours, indiquez que le restaurant est temporairement fermé. Des horaires faux vous retirent de « Ouvert » et envoient les gens devant une porte fermée, et les assistants IA répètent ce que vos fiches disent encore."
+    - q: "Quelle catégorie choisir ?"
+      a: "La catégorie principale la plus précise qui existe pour votre cuisine : « Restaurant d'Afrique de l'Ouest » ou « Restaurant africain » plutôt que « Restaurant ». Ajoutez « Traiteur » seulement si vous faites traiteur. Gardez votre nom exactement comme sur votre enseigne : ajouter des mots comme « Meilleur jollof de la ville » enfreint les règles de Google et peut faire suspendre la fiche."
 cta: Faites vérifier gratuitement la fiche Google de votre restaurant
 ---

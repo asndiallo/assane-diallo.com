@@ -23,5 +23,16 @@ setup:
 wontDo:
   h2: What I won't do
   body: I won't guarantee rankings, and I won't touch your invoices or client payments. Your money stays in your own accounts.
+faq:
+  h2: "Questions shop owners ask"
+  items:
+    - q: "Should I list the makes I work on?"
+      a: 'Yes. Say which makes you work on, and which you don''t: "We work on Toyota, Honda, Ford and Chevy; no European cars" saves everyone a phone call. List each repair as its own service too, in drivers'' words, like "check engine light" or "AC blowing warm".'
+    - q: "I'm a mobile mechanic. Can I still show up on Google?"
+      a: "Yes. If customers don't come to you, Google wants you to hide your address and set a service area instead: up to 20 cities or ZIP codes, within about two hours' drive. If you have a shop and also do roadside or at-home work, your profile can show both."
+    - q: "Can I give a discount for a review?"
+      a: "No. Google's rules forbid offering anything in exchange for a review, like a discount on the next oil change, and the FTC's rule bans paying for positive reviews. Ask every customer when they pick up the car, with your review link or a QR code on the counter, and reply to every review."
+    - q: "Google keeps calling my shop with an automated voice. What is it?"
+      a: 'Google can call or text shops to ask about prices and availability for a customer, and the caller says it''s automated. Answer it like a customer: it is one. If you don''t want these calls, a verified profile can turn them off in Business Profile settings, under "Google automated calls and text messages".'
 cta: Get a free check-up of your shop's Google profile
 ---

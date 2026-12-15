@@ -82,6 +82,14 @@ const verticals = defineCollection({
       lookFor: z.object({ h2: z.string(), items: z.array(z.string()).min(3) }),
       setup: z.object({ h2: z.string(), items: z.array(z.string()).min(3) }),
       wontDo: z.object({ h2: z.string(), body: z.string() }),
+      /** Questions owners in this trade ask. Answers use only facts already sourced in its guide. */
+      faq: z.object({
+        h2: z.string(),
+        items: z
+          .array(z.object({ q: z.string(), a: z.string() }).strict())
+          .min(3)
+          .max(5),
+      }),
       cta: z.string(),
       order: z.number().default(0),
     })
