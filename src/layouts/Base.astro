@@ -12,6 +12,7 @@ import {
   type Locale,
   localeMeta,
   locales,
+  xDefaultOf,
 } from "../i18n/index.ts";
 import { languageRedirectScript, themeInitScript } from "../lib/inline-scripts.ts";
 
@@ -51,7 +52,7 @@ const translations = locales.flatMap((l) => {
   const path = alternates[l];
   return path ? [{ locale: l, href: abs(path) }] : [];
 });
-const xDefault = translations.find((a) => a.locale === defaultLocale) ?? translations[0];
+const xDefault = xDefaultOf(translations);
 ---
 
 <!doctype html>
