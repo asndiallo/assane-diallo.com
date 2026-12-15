@@ -76,6 +76,8 @@ export const en = {
   home: {
     meta: {
       title: "Local SEO for small businesses in the US | Assane Diallo",
+      /** The line under the headline on the default link-preview card (src/lib/og.ts). */
+      ogSubtitle: "Local SEO for small businesses in the US",
       description:
         "I help small businesses in the US get found on Google and ChatGPT and win more calls and bookings. Free check-up. English & French.",
     },

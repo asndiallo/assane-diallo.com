@@ -68,6 +68,7 @@ export const fr: Dictionary = {
   home: {
     meta: {
       title: "SEO local pour petites entreprises aux USA | Assane Diallo",
+      ogSubtitle: "SEO local pour petites entreprises aux USA",
       description:
         "J'aide les petites entreprises aux États-Unis à être trouvées sur Google et ChatGPT et à recevoir plus d'appels et de réservations. Bilan gratuit.",
     },
