@@ -37,8 +37,7 @@ const article = articleSchema({
   image: ogImage,
   datePublished: published,
 });
-const breadcrumbs = breadcrumbSchema([
-  { name: t.caseStudy.home, path: staticRoutes.home[locale] },
+const breadcrumbs = breadcrumbSchema(locale, [
   { name: t.work.h1, path: staticRoutes.work[locale] },
   { name: business, path },
 ]);
@@ -52,7 +51,7 @@ const breadcrumbs = breadcrumbSchema([
   locale={locale}
   alternates={alternates}
   ogType="article"
-  {...(ogImage && { ogImage })}
+  {...(ogImage && image && { ogImage, ogImageAlt: image.alt })}
   jsonLd={[article, breadcrumbs]}
 >
   {disclosure && <p class="measure mt-3 text-muted" data-disclosure>{disclosure}</p>}

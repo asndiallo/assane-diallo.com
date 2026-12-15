@@ -1,11 +1,17 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getDictionary, homeAnchor, staticRoutes } from "../../i18n/index.ts";
+import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryAlternates, entryKey, entryLocale, entryPath, getLocalized, sibling } from "../../lib/content.ts";
-import { breadcrumbSchema, serviceSchema } from "../../lib/schema.ts";
+import { ogCards, ogProps } from "../../lib/og.ts";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "../../lib/schema.ts";
+import BulletList from "../BulletList.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import ProofLine from "../ProofLine.astro";
+import Section from "../Section.astro";
+import Faq from "../sections/Faq.astro";
+import Pricing from "../sections/Pricing.astro";
+import Steps from "../sections/Steps.astro";
 import TodoText from "../TodoText.astro";
 
 interface Props {
@@ -23,11 +29,11 @@ const guide = await sibling("guides", entry);
 const path = entryPath("verticals", entry);
 const jsonLd = [
   serviceSchema({ name: v.name, description: v.description, path, locale }),
-  breadcrumbSchema([
-    { name: t.caseStudy.home, path: staticRoutes.home[locale] },
+  breadcrumbSchema(locale, [
     { name: t.guide.types, path: staticRoutes.verticals[locale] },
     { name: v.name, path },
   ]),
+  faqSchema(v.faq.items),
 ];
 ---
 
@@ -38,6 +44,7 @@ const jsonLd = [
   lead={v.intro}
   locale={locale}
   alternates={alternates}
+  {...ogProps(path, ogCards.vertical(entry))}
   jsonLd={jsonLd}
 >
   <div class="mt-8"><CtaWhatsApp t={t} /></div>
@@ -56,16 +63,7 @@ const jsonLd = [
       [v.lookFor, v.setup].map((block) => (
         <section>
           <h2 class="text-3xl">{block.h2}</h2>
-          <ul class="mt-6 space-y-3">
-            {block.items.map((item) => (
-              <li class="flex gap-3">
-                <span aria-hidden="true" class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
-                <span>
-                  <TodoText text={item} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <BulletList items={block.items} class="mt-6" />
         </section>
       ))
     }
@@ -76,12 +74,28 @@ const jsonLd = [
     <p class="mt-4 text-lg"><TodoText text={v.wontDo.body} /></p>
   </section>
 
-  <section class="mt-16 rounded-2xl bg-wash p-6 sm:p-10">
-    <h2 class="text-3xl">{v.cta}</h2>
-    <p class="measure mt-4">
-      {t.vertical.more} <a href={homeAnchor(locale, "pricing")}>{t.vertical.prices}</a>{" "}
-      {t.vertical.and} <a href={homeAnchor(locale, "how")}>{t.vertical.how}</a>{t.vertical.orMessage}
-    </p>
-    <div class="mt-6"><CtaWhatsApp t={t} /></div>
-  </section>
+  <Fragment slot="after">
+    <Steps t={t} cta={false} />
+    <Pricing t={t} />
+    <Faq heading={v.faq.h2} items={v.faq.items}>
+      {
+        // The answers come from the guide, so it sits beside them. Kept short (title, intro, link)
+        // so the card stays about as tall as the closed questions.
+        guide && (
+          <section slot="aside" class="ink-card" aria-labelledby="guide-h">
+            <p class="text-sm font-semibold text-brand">{t.vertical.guideLabel}</p>
+            <h3 id="guide-h" class="mt-1 text-2xl">{guide.data.h1}</h3>
+            <p class="mt-3 text-muted">{guide.data.lead}</p>
+            <p class="mt-4">
+              <a href={entryPath("guides", guide)}>{t.vertical.guideLink}</a>
+            </p>
+          </section>
+        )
+      }
+    </Faq>
+    <Section id="start" heading={v.cta} band="brand">
+      <p class="measure mt-4 text-lg">{t.vertical.closing}</p>
+      <div class="mt-8"><CtaWhatsApp t={t} variant="inverse" /></div>
+    </Section>
+  </Fragment>
 </Page>

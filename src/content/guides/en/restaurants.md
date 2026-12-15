@@ -4,6 +4,7 @@ label: Restaurant guide
 description: "What diners see on Google, Maps and ChatGPT before they choose a restaurant, and what to fix first: hours, menu, photos, ordering link and reviews."
 h1: How to get your restaurant picked on Google
 lead: People choose a restaurant in a few seconds, on their phone, often before they ever open your website. This guide shows what they see and what you can fix yourself, most of it in an afternoon.
+published: 2026-11-12
 reviewed: 2026-11-12
 summary:
   - Own your Google profile, and make your hours right every day, holidays included.

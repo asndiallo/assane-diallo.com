@@ -1,5 +1,6 @@
 import { pricing, SITE_NAME, SITE_URL, site } from "../config.ts";
-import { type Locale, locales } from "../i18n/index.ts";
+import { getDictionary, type Locale, locales, staticRoutes } from "../i18n/index.ts";
+import { ogImagePath } from "./og.ts";
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 const businessId = `${SITE_URL}/#business`;
@@ -31,7 +32,7 @@ export function professionalServiceSchema(description: string): Record<string, u
     name: businessName,
     description,
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og-default.png`,
+    image: abs(ogImagePath(staticRoutes.home.en)),
     areaServed: { "@type": "Country", name: site.areaServed },
     availableLanguage: ["English", "French"],
     priceRange: `$${Math.min(...prices)}–$${Math.max(...prices)} setup`,
@@ -104,14 +105,36 @@ export function articleSchema(a: {
   };
 }
 
-/** BreadcrumbList from root-relative paths, home first, this page last. */
+/**
+ * FAQPage for questions shown on the same page (home, each business type). Google keeps FAQ rich
+ * results for government and health sites, but the markup still tells Bing and AI assistants which
+ * answer goes with which question. It must match the visible text, so it takes the same items.
+ */
+export function faqSchema(items: readonly { q: string; a: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+/** BreadcrumbList from root-relative paths: this locale's home page first, then `crumbs`, this page last. */
 export function breadcrumbSchema(
+  locale: Locale,
   crumbs: { name: string; path: string }[],
 ): Record<string, unknown> {
+  const all = [
+    { name: getDictionary(locale).caseStudy.home, path: staticRoutes.home[locale] },
+    ...crumbs,
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((c, i) => ({
+    itemListElement: all.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,

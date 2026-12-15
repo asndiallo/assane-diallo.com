@@ -82,6 +82,14 @@ const verticals = defineCollection({
       lookFor: z.object({ h2: z.string(), items: z.array(z.string()).min(3) }),
       setup: z.object({ h2: z.string(), items: z.array(z.string()).min(3) }),
       wontDo: z.object({ h2: z.string(), body: z.string() }),
+      /** Questions owners in this trade ask. Answers use only facts already sourced in its guide. */
+      faq: z.object({
+        h2: z.string(),
+        items: z
+          .array(z.object({ q: z.string(), a: z.string() }).strict())
+          .min(3)
+          .max(5),
+      }),
       cta: z.string(),
       order: z.number().default(0),
     })
@@ -103,6 +111,8 @@ const guides = defineCollection({
       label: z.string().max(30),
       h1: z.string(),
       lead: z.string(),
+      /** The day the guide went live (from git history, never guessed): Article datePublished. */
+      published: z.coerce.date(),
       /** Last date every claim was checked against its source (yearly, or when Google changes). */
       reviewed: z.coerce.date(),
       /** "In 30 seconds": the 3 to 5 actions that matter most, shown above the guide. */

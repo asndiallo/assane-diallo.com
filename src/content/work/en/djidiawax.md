@@ -6,6 +6,7 @@ status: in-progress
 homepage: false
 summary: "Rebuilt a fashion shop for phones: pages 10 times lighter, checkout fixes, photo reviews, clearer signals for Google. Results to come."
 consent: true
+published: 2026-10-18
 disclosure: "Disclosure: the owner of Djidiawax is my sister."
 website: https://djidiawax.com/
 services:

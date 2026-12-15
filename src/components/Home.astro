@@ -1,7 +1,7 @@
 ---
 import { defaultLocale, getDictionary, type Locale, staticRoutes } from "../i18n/index.ts";
 import Base from "../layouts/Base.astro";
-import { professionalServiceSchema, websiteSchema } from "../lib/schema.ts";
+import { faqSchema, professionalServiceSchema, websiteSchema } from "../lib/schema.ts";
 import AboutShort from "./sections/AboutShort.astro";
 import Contact from "./sections/Contact.astro";
 import Faq from "./sections/Faq.astro";
@@ -27,7 +27,7 @@ const { meta } = t.home;
   locale={locale}
   alternates={staticRoutes.home}
   detectLanguage={locale === defaultLocale}
-  jsonLd={[websiteSchema, professionalServiceSchema(meta.description)]}
+  jsonLd={[websiteSchema, professionalServiceSchema(meta.description), faqSchema(t.home.faq.items)]}
 >
   <Hero t={t} />
   <WhoFor t={t} locale={locale} />
@@ -37,6 +37,6 @@ const { meta } = t.home;
   <Proof t={t} locale={locale} />
   <Pricing t={t} />
   <AboutShort t={t} locale={locale} />
-  <Faq t={t} />
+  <Faq heading={t.home.faq.h2} items={t.home.faq.items} />
   <Contact t={t} locale={locale} />
 </Base>

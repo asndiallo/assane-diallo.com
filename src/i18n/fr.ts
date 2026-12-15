@@ -68,6 +68,7 @@ export const fr: Dictionary = {
   home: {
     meta: {
       title: "SEO local pour petites entreprises aux USA | Assane Diallo",
+      ogSubtitle: "SEO local pour petites entreprises aux USA",
       description:
         "J'aide les petites entreprises aux États-Unis à être trouvées sur Google et ChatGPT et à recevoir plus d'appels et de réservations. Bilan gratuit.",
     },
@@ -377,12 +378,10 @@ export const fr: Dictionary = {
     home: "Accueil",
   },
   vertical: {
-    more: "Voir",
-    prices: "les tarifs",
-    and: "et",
-    how: "le fonctionnement",
-    orMessage: ", ou envoyez-moi le nom de votre entreprise.",
+    closing:
+      "Envoyez-moi le nom de votre entreprise sur WhatsApp. Je vous donne les trois corrections prioritaires, même si vous ne travaillez pas avec moi ensuite.",
     guide: "Guide gratuit :",
+    guideLabel: "Guide gratuit",
     guideLink: "Lire le guide : quoi corriger sur Google, Maps et ChatGPT",
   },
   guide: {
@@ -424,7 +423,16 @@ export const fr: Dictionary = {
       "Vos comptes restent à votre nom. Je vous explique toujours ce que je fais, pourquoi, et ce que ça a donné.",
       "Tout a commencé en famille. Ma cousine est coiffeuse et ma sœur gère une boutique de vêtements en ligne : toutes les deux font un excellent travail que trop peu de gens parviennent à trouver. Un numéro de téléphone erroné ou des horaires manquants sur Google peuvent faire perdre de vrais clients à une petite entreprise, et j'aime résoudre ce genre de problème. Je veux que la prochaine personne qui cherche près de chez elle vous trouve en premier.",
     ],
-    engineering: `Vous cherchez mon travail d'ingénieur${nb}?`,
+    howH2: "Ma façon de travailler",
+    how: [
+      "Votre fiche Google, votre nom de domaine et le compte d'hébergement de votre site restent à votre nom. Je suis ajouté comme gestionnaire, et vous pouvez me retirer à tout moment.",
+      "Je vérifie votre fiche chaque jour ouvré. Si Google ou un inconnu modifie vos informations, je les remets en place et je le note dans votre rapport.",
+      `Je réponds à chaque avis sous ${hours}${nb}heures, et je fais les petites demandes, comme un nouveau prix ou des horaires de fêtes, sous ${days}${nb}jours ouvrés.`,
+      "Chaque mois, vous recevez un court rapport, en mots simples, sur ce que j'ai fait et ce qui a changé.",
+      `Pas d'engagement long${nb}: le suivi mensuel se paie au mois et vous pouvez arrêter à tout moment.`,
+      `Aucune garantie de classement. Personne ne peut honnêtement en promettre, et le référencement prend en général plusieurs mois.`,
+    ],
+    moreLabel: "Mon travail, et où me trouver",
     engineeringLink: "Voir mes projets (en anglais)",
   },
   thanks: {

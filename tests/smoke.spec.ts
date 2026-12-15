@@ -24,6 +24,14 @@ async function sitemapPaths(page: Page): Promise<string[]> {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1] ?? "").pathname);
 }
 
+/** Width and height from a PNG's header (IHDR), without an image library. */
+const pngSize = (png: Buffer): [number, number] => [png.readUInt32BE(16), png.readUInt32BE(20)];
+
+/** Business-type pages (/for/<type>/, /fr/pour/<type>/), from the sitemap. */
+async function businessTypePaths(page: Page): Promise<string[]> {
+  return (await sitemapPaths(page)).filter((p) => /^\/(fr\/pour|for)\/[^/]+\/$/.test(p));
+}
+
 /** Every built HTML page, as its URL path and contents (dist/ is what deploys). */
 function builtPages(): { path: string; html: string }[] {
   const dist = "dist";
@@ -133,10 +141,14 @@ test("every page has one h1, unique title and description, canonical, and no con
       "href",
       `${SITE}${path}`,
     );
-    // Link preview: the default card, or a case study's own screenshot. Either way, it loads.
+    // Link preview: a card or a case study's screenshot, 1200×630, described for screen readers.
     const ogImage = (await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "";
     expect(ogImage, path).toMatch(new RegExp(`^${SITE}/.+\\.(png|jpg)$`));
-    expect((await page.request.get(ogImage.slice(SITE.length))).status(), path).toBe(200);
+    const preview = await page.request.get(ogImage.slice(SITE.length));
+    expect(preview.status(), path).toBe(200);
+    if (ogImage.endsWith(".png")) expect(pngSize(await preview.body()), path).toEqual([1200, 630]);
+    const alt = await page.locator('meta[property="og:image:alt"]').getAttribute("content");
+    expect(alt?.length ?? 0, `${path} og:image:alt`).toBeGreaterThan(10);
 
     // Every image has alt text (empty alt is allowed for decorative images, missing is not).
     expect(await page.locator("img:not([alt])").count(), `${path} img without alt`).toBe(0);
@@ -165,6 +177,44 @@ test("every page except /engineering/ exists in English and French", async ({ pa
       .locator('link[rel="alternate"][hreflang]:not([hreflang="x-default"])')
       .evaluateAll((links) => links.map((l) => l.getAttribute("hreflang")).sort());
     expect(langs, path).toEqual(["en", "fr"]);
+  }
+});
+
+test("sitemap hreflang matches each page's own hreflang tags, x-default included", async ({
+  page,
+}) => {
+  const xml = await (await page.request.get("/sitemap.xml")).text();
+  for (const [, loc = "", body = ""] of xml.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)) {
+    const fromSitemap = [...body.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)]
+      .map((m) => `${m[1]} ${m[2]}`)
+      .sort();
+    await page.goto(new URL(loc).pathname);
+    const fromPage = (
+      await page
+        .locator('link[rel="alternate"][hreflang]')
+        .evaluateAll((links) =>
+          links.map((l) => `${l.getAttribute("hreflang")} ${l.getAttribute("href")}`),
+        )
+    ).sort();
+    expect(fromSitemap, loc).toEqual(fromPage);
+  }
+});
+
+test("home links straight to every business-type page", async ({ page }) => {
+  const allTypes = await businessTypePaths(page);
+  for (const [home, prefix] of [
+    ["/", "/for/"],
+    ["/fr/", "/fr/pour/"],
+  ] as const) {
+    const types = allTypes.filter((p) => p.startsWith(prefix));
+    expect(types.length, home).toBeGreaterThan(0);
+    await page.goto(home);
+    for (const path of types) {
+      await expect(
+        page.locator(`main a[href="${path}"]`).first(),
+        `${home} → ${path}`,
+      ).toBeAttached();
+    }
   }
 });
 
@@ -465,6 +515,39 @@ test("the headline result shows on its vertical page, linked to the case study",
   }
 });
 
+test("business types and guides get their own preview card; other pages share their language's", async ({
+  page,
+}) => {
+  const ogOf = async (path: string) => {
+    await page.goto(path);
+    return (await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "";
+  };
+  for (const path of await sitemapPaths(page)) {
+    const own = /^\/(fr\/pour|for)\/[^/]+\/(guide\/)?$/.test(path);
+    const caseStudy = /^\/(fr\/realisations|work)\/[^/]+\/$/.test(path);
+    if (caseStudy) continue;
+    const home = path.startsWith("/fr/") ? "fr" : "home";
+    expect(await ogOf(path), path).toBe(
+      own ? `${SITE}/og/${path.replace(/^\/|\/$/g, "")}.png` : `${SITE}/og/${home}.png`,
+    );
+  }
+});
+
+test("every business-type page has the steps, the prices, its own FAQ and its guide card", async ({
+  page,
+}) => {
+  const types = await businessTypePaths(page);
+  expect(types.length).toBeGreaterThan(0);
+  for (const path of types) {
+    await page.goto(path);
+    for (const id of ["how", "pricing", "faq"]) {
+      await expect(page.locator(`section#${id}`), `${path} #${id}`).toHaveCount(1);
+    }
+    expect(await page.locator("#faq details").count(), path).toBeGreaterThanOrEqual(3);
+    await expect(page.locator("#guide-h"), path).toHaveCount(1);
+  }
+});
+
 test("photo of Assane on the about page and the home page, loaded and described", async ({
   page,
 }) => {
@@ -590,6 +673,19 @@ test("structured data: site name on home, breadcrumbs and Article/Service where 
     );
   };
   expect(await types("/")).toContain("WebSite");
+  // FAQPage wherever questions are shown, and its text matches what visitors read.
+  for (const path of ["/", "/fr/", ...(await businessTypePaths(page))]) {
+    expect(await types(path), path).toContain("FAQPage");
+    const visible = await page.locator("#faq summary").allTextContents();
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const faq = blocks
+      .flatMap((b) => [JSON.parse(b)].flat())
+      .find((d: { "@type": string }) => d["@type"] === "FAQPage");
+    expect(
+      faq.mainEntity.map((q: { name: string }) => q.name),
+      path,
+    ).toEqual(visible.map((s) => s.replace(/\+\s*$/, "").trim()));
+  }
   for (const path of await sitemapPaths(page)) {
     const nested = path.split("/").filter(Boolean).length - (path.startsWith("/fr/") ? 1 : 0);
     if (nested < 2) continue; // Only pages below a section: /for/x/, /work/x/, guides.

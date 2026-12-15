@@ -11,6 +11,25 @@ merge date.
 
 ### Added
 
+- Per-page link previews: each business type and each guide gets its own 1200×630 card (its
+  title, the business type or "Free guide", the map pin), drawn at build time with satori and
+  resvg from bundled open-licence fonts. Other pages share a card per language, so French pages
+  now preview in French. `og:image:alt` and `twitter:image:alt` on every page; guides' Article
+  markup gets the image too.
+
+- Business-type pages (EN and FR): the steps and prices from the home page, 4 questions owners
+  in that trade ask (drawn from the guide) beside a short card for the guide, and one
+  closing call to action on the brand band. FAQPage markup here and on the home FAQ. About: a
+  "How I work" checklist built from promises the site already makes, and links to client work,
+  free resources, software work, LinkedIn and GitHub under the photo (PLAN.md D42).
+
+- Technical SEO quick wins: the home page's "Who this is for" section links each business-type
+  page directly. Guides and case studies get `datePublished` in their Article markup, from a
+  `published` date in the frontmatter (taken from git history: guides 2026-11-12, case studies
+  2026-10-18). The `/for/`, `/work/` and `/resources/` hubs, the checklist and the review link
+  page get a `BreadcrumbList`. The sitemap lists `x-default` like each page's own hreflang tags,
+  and a smoke test now checks that the two match.
+
 - `/engineering/`: Zapitch, an open-source Android TV media player, leads "Some things I've
   built" with a link to its code; AIclinix moves to "Earlier projects".
 - Cloudflare free-plan review, logged in DOMAIN-SETUP.md: Certificate Transparency Monitoring,
@@ -196,6 +215,11 @@ merge date.
 - Dev tools: 5 Dependabot advisories closed (minimatch, glob, basic-ftp; none ship in the
   site). Lighthouse's Sentry updated within range; scoped pnpm overrides move linkinator to
   glob 14 and get-uri to basic-ftp 6 until their parents catch up.
+
+### Removed
+
+- `public/og-default.png`, `scripts/generate-og.ts` and `pnpm og`: preview cards are now built
+  with the site.
 
 ## 2026-10-25
 
