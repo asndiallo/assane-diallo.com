@@ -104,6 +104,23 @@ export function articleSchema(a: {
   };
 }
 
+/**
+ * FAQPage for questions shown on the same page (home, each business type). Google keeps FAQ rich
+ * results for government and health sites, but the markup still tells Bing and AI assistants which
+ * answer goes with which question. It must match the visible text, so it takes the same items.
+ */
+export function faqSchema(items: readonly { q: string; a: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
 /** BreadcrumbList from root-relative paths: this locale's home page first, then `crumbs`, this page last. */
 export function breadcrumbSchema(
   locale: Locale,
