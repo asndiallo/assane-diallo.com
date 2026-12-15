@@ -11,6 +11,12 @@ merge date.
 
 ### Added
 
+- Per-page link previews: each business type and each guide gets its own 1200×630 card (its
+  title, the business type or "Free guide", the map pin), drawn at build time with satori and
+  resvg from bundled open-licence fonts. Other pages share a card per language, so French pages
+  now preview in French. `og:image:alt` and `twitter:image:alt` on every page; guides' Article
+  markup gets the image too.
+
 - Business-type pages (EN and FR): the steps and prices from the home page, 4 questions owners
   in that trade ask (drawn from the guide) beside a short card for the guide, and one
   closing call to action on the brand band. FAQPage markup here and on the home FAQ. About: a
@@ -209,6 +215,11 @@ merge date.
 - Dev tools: 5 Dependabot advisories closed (minimatch, glob, basic-ftp; none ship in the
   site). Lighthouse's Sentry updated within range; scoped pnpm overrides move linkinator to
   glob 14 and get-uri to basic-ftp 6 until their parents catch up.
+
+### Removed
+
+- `public/og-default.png`, `scripts/generate-og.ts` and `pnpm og`: preview cards are now built
+  with the site.
 
 ## 2026-10-25
 

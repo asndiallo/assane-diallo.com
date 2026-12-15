@@ -86,18 +86,20 @@ Nothing in the repo is a reason to move away from your stack, so **I'll use it a
 
 ### Dependencies, each with a one-line justification
 
-| Package                                                                                                                  | Why                                                                                                              |
-| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `astro`                                                                                                                  | Static site framework you asked for.                                                                             |
-| ~~`@astrojs/sitemap`~~ (dropped: a 30-line `sitemap.xml` endpoint gives the exact path and shares the hreflang registry) | Generates `sitemap.xml` with i18n `hreflang` alternates.                                                         |
-| `tailwindcss`, `@tailwindcss/vite`                                                                                       | Tailwind v4 and its official Vite plugin.                                                                        |
-| `@astrojs/check`, `typescript@6`                                                                                         | `astro check` is the only typechecker that understands `.astro` files.                                           |
-| `@biomejs/biome`                                                                                                         | Lint and format in one fast tool, as you asked.                                                                  |
-| `@playwright/test`                                                                                                       | Smoke test.                                                                                                      |
-| `@lhci/cli`                                                                                                              | Lighthouse CI.                                                                                                   |
-| `linkinator`                                                                                                             | Link check installed as a package, so the same command runs locally and in CI.                                   |
-| `@types/node`                                                                                                            | Types for the Node scripts (`scripts/*.ts`) and Playwright config.                                               |
-| `sharp`                                                                                                                  | Renders the OG PNG from an SVG template. Astro already installs it, so declaring it adds nothing to the install. |
+| Package                                                                                                                  | Why                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `astro`                                                                                                                  | Static site framework you asked for.                                                                                                                             |
+| ~~`@astrojs/sitemap`~~ (dropped: a 30-line `sitemap.xml` endpoint gives the exact path and shares the hreflang registry) | Generates `sitemap.xml` with i18n `hreflang` alternates.                                                                                                         |
+| `tailwindcss`, `@tailwindcss/vite`                                                                                       | Tailwind v4 and its official Vite plugin.                                                                                                                        |
+| `@astrojs/check`, `typescript@6`                                                                                         | `astro check` is the only typechecker that understands `.astro` files.                                                                                           |
+| `@biomejs/biome`                                                                                                         | Lint and format in one fast tool, as you asked.                                                                                                                  |
+| `@playwright/test`                                                                                                       | Smoke test.                                                                                                                                                      |
+| `@lhci/cli`                                                                                                              | Lighthouse CI.                                                                                                                                                   |
+| `linkinator`                                                                                                             | Link check installed as a package, so the same command runs locally and in CI.                                                                                   |
+| `@types/node`                                                                                                            | Types for the Node scripts (`scripts/*.ts`) and Playwright config.                                                                                               |
+| `sharp`                                                                                                                  | Astro's image service (the portrait and case study images). Astro already installs it, so declaring it adds nothing to the install.                              |
+| `satori`, `@resvg/resvg-js`                                                                                              | Draw each page's link-preview card at build time (`src/lib/og-render.ts`), with real text wrapping in both languages. Build only: visitors get a PNG, no script. |
+| `@fontsource/source-serif-4`, `@fontsource/inter`                                                                        | Open-licence fonts for those cards, so they look the same on a Mac and on the Linux CI runner (the site itself keeps system fonts).                              |
 
 Nothing else. In particular: no UI framework, no icon library (inline SVG), no i18n library, no form library.
 
@@ -112,9 +114,7 @@ Nothing else. In particular: no UI framework, no icon library (inline SVG), no i
 │   └── deploy.yml          # build + deploy to Pages (gated, see D2)
 ├── public/
 │   ├── favicon.svg
-│   └── og-default.png      # 1200×630, generated by scripts/generate-og.ts, committed
 ├── scripts/
-│   ├── generate-og.ts      # SVG template → PNG via sharp (run manually, output committed)
 │   └── report-todos.ts     # scans dist/ for [TODO]; prints a list; emits ::warning:: in CI
 ├── src/
 │   ├── config.ts           # site facts: name, email, WhatsApp, booking URL, prices, areaServed → [TODO]
@@ -216,7 +216,7 @@ Nothing else. In particular: no UI framework, no icon library (inline SVG), no i
 
 - [ ] Unique `<title>` (≤ 60 chars) and meta description (≤ 155 chars) per page. Playwright checks uniqueness across all pages.
 - [ ] `<link rel="canonical">` on every page, built from `site` + path with trailing slash.
-- [ ] Open Graph + Twitter `summary_large_image` tags. One site-wide `og-default.png` (1200×630, name + one-line offer, high contrast). Per-page override supported.
+- [ ] Open Graph + Twitter `summary_large_image` tags. A 1200×630 card drawn at build time (`src/lib/og.ts`): one per language for most pages, one per business type and per guide, the client screenshot for case studies. With `og:image:alt`.
 - [ ] JSON-LD `ProfessionalService` on `/`, with `name`, `description`, `url`, `areaServed` (from config, `[TODO]` list of states/cities), `availableLanguage: ["en","fr"]`, `knowsLanguage`, `email` only if you approve it, `priceRange` from config. **No `address`.** `Person` for you on `/about/`. `BreadcrumbList` on case studies.
 - [ ] `<html lang>` set correctly; `lang="fr"` on French blocks.
 - [ ] One `<h1>` per page (tested), logical heading order, landmarks (`header`, `nav`, `main`, `footer`), skip link.
