@@ -431,6 +431,17 @@ export const en = {
       "Your accounts stay in your name. I'll always tell you what I'm doing, why, and what it did.",
       "This started with family. My cousin does hair and my sister runs an online clothing store, and both do great work that not enough people can find. A wrong phone number or missing hours on Google can cost a small business real customers, and I like fixing that. I want the next person searching nearby to find you first.",
     ],
+    /** Promises made elsewhere on the site (FAQ, prices, terms), gathered in one place. No new ones. */
+    howH2: "How I work",
+    how: [
+      "Your Google profile, your domain and your website's hosting account stay in your name. I'm added as a manager, and you can remove me anytime.",
+      "I check your profile every business day. If Google or a stranger changes your details, I put them back and note it in your report.",
+      `I reply to every review within ${hours} hours, and I do small requests, like a new price or holiday hours, within ${days} business days.`,
+      "Every month, you get a short, plain-language report on what I did and what changed.",
+      "No long contract: the monthly part is month to month, and you can cancel anytime.",
+      "No ranking guarantees. Nobody can honestly promise one, and SEO usually takes months.",
+    ],
+    moreLabel: "My work, and where to find me",
     engineering: "Looking for my software work?",
     engineeringLink: "See my engineering projects",
   },

@@ -1,11 +1,13 @@
 ---
 import { getImage } from "astro:assets";
 import portrait from "../../assets/people/assane-diallo.jpg";
-import { SITE_URL } from "../../config.ts";
+import { SITE_URL, site } from "../../config.ts";
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { personSchema } from "../../lib/schema.ts";
+import BulletList from "../BulletList.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
+import Link from "../Link.astro";
 import Portrait from "../Portrait.astro";
 
 interface Props {
@@ -17,6 +19,13 @@ const copy = t.aboutPage;
 // A plain JPEG for structured data: search engines want a stable, widely supported image URL.
 const schemaPhoto = await getImage({ src: portrait, width: 800, format: "jpg" });
 const person = { ...personSchema, image: new URL(schemaPhoto.src, SITE_URL).href };
+// Proof and profiles, one tap away: the case studies, the free guides, and Assane's own accounts.
+const more = [
+  { href: staticRoutes.work[locale], label: t.work.h1 },
+  { href: staticRoutes.resources[locale], label: t.resources.h1 },
+  { href: site.social.linkedin, label: "LinkedIn", rel: "me" },
+  { href: site.social.github, label: "GitHub", rel: "me" },
+];
 ---
 
 <Page
@@ -36,7 +45,22 @@ const person = { ...personSchema, image: new URL(schemaPhoto.src, SITE_URL).href
       {copy.paragraphs.map((p) => <p>{p}</p>)}
     </div>
   </div>
-  <p class="mt-12">
+  <section class="measure mt-12" aria-labelledby="how-h">
+    <h2 id="how-h" class="text-3xl">{copy.howH2}</h2>
+    <BulletList items={copy.how} class="mt-6" />
+  </section>
+  <ul class="mt-12 flex flex-wrap gap-2" aria-label={copy.moreLabel}>
+    {
+      more.map((m) => (
+        <li>
+          <Link href={m.href} rel={m.rel} class="pill">
+            {m.label}
+          </Link>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-8">
     {copy.engineering}{" "}
     <a href={staticRoutes.engineering.en} hreflang="en">{copy.engineeringLink}</a>.
   </p>
