@@ -132,6 +132,11 @@
     display: block;
   }
 
+  /* A small rounded link: social profiles, business types, related pages. 44px tap target. */
+  .pill {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-3.5 text-sm font-medium no-underline transition-colors hover:border-brand;
+  }
+
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold no-underline transition-colors;
   }

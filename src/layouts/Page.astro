@@ -25,4 +25,6 @@ const { h1, lead, ...base } = Astro.props;
     {lead && <p class="measure mt-6 text-lg text-muted sm:text-xl">{lead}</p>}
     <slot />
   </div>
+  <!-- Full-width sections (bands) after the page body, e.g. the home page's steps and prices. -->
+  <slot name="after" />
 </Base>

@@ -1,0 +1,23 @@
+---
+import TodoText from "./TodoText.astro";
+
+/** A list with the site's round brand bullets. Any "[TODO: …]" in an item shows as a placeholder. */
+interface Props {
+  items: readonly string[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={["space-y-3", className]}>
+  {
+    items.map((item) => (
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
+        <span>
+          <TodoText text={item} />
+        </span>
+      </li>
+    ))
+  }
+</ul>

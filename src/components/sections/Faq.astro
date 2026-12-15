@@ -1,17 +1,19 @@
 ---
-import type { Dictionary } from "../../i18n/index.ts";
 import Section from "../Section.astro";
 
+/** Questions and answers as an accordion: the home page's, or a business type's own. */
 interface Props {
-  t: Dictionary;
+  heading: string;
+  items: readonly { q: string; a: string; lang?: string | undefined }[];
+  id?: string;
 }
-const { faq } = Astro.props.t.home;
+const { heading, items, id = "faq" } = Astro.props;
 ---
 
-<Section id="faq" heading={faq.h2}>
+<Section id={id} heading={heading}>
   <div class="measure mt-8 divide-y divide-line border-y border-line">
     {
-      faq.items.map((item) => (
+      items.map((item) => (
         <details class="group py-4" lang={item.lang}>
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-lg [&::-webkit-details-marker]:hidden">
             {item.q}
