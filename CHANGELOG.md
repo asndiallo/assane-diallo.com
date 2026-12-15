@@ -11,6 +11,11 @@ merge date.
 
 ### Added
 
+- Business-type pages (EN and FR): the steps and prices from the home page, the guide's "In 30
+  seconds" summary, and 4 questions owners in that trade ask, drawn from the guide, with
+  FAQPage markup (also on the home FAQ). About: a "How I work" list built from promises the site
+  already makes, and links to client work, free resources, LinkedIn and GitHub (PLAN.md D42).
+
 - Technical SEO quick wins: the home page's "Who this is for" section links each business-type
   page directly. Guides and case studies get `datePublished` in their Article markup, from a
   `published` date in the frontmatter (taken from git history: guides 2026-11-12, case studies

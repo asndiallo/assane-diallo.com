@@ -24,6 +24,11 @@ async function sitemapPaths(page: Page): Promise<string[]> {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1] ?? "").pathname);
 }
 
+/** Business-type pages (/for/<type>/, /fr/pour/<type>/), from the sitemap. */
+async function businessTypePaths(page: Page): Promise<string[]> {
+  return (await sitemapPaths(page)).filter((p) => /^\/(fr\/pour|for)\/[^/]+\/$/.test(p));
+}
+
 /** Every built HTML page, as its URL path and contents (dist/ is what deploys). */
 function builtPages(): { path: string; html: string }[] {
   const dist = "dist";
@@ -189,14 +194,12 @@ test("sitemap hreflang matches each page's own hreflang tags, x-default included
 });
 
 test("home links straight to every business-type page", async ({ page }) => {
-  const paths = await sitemapPaths(page);
+  const allTypes = await businessTypePaths(page);
   for (const [home, prefix] of [
     ["/", "/for/"],
     ["/fr/", "/fr/pour/"],
   ] as const) {
-    const types = paths.filter(
-      (p) => /^\/(fr\/pour|for)\/[^/]+\/$/.test(p) && p.startsWith(prefix),
-    );
+    const types = allTypes.filter((p) => p.startsWith(prefix));
     expect(types.length, home).toBeGreaterThan(0);
     await page.goto(home);
     for (const path of types) {
@@ -505,6 +508,21 @@ test("the headline result shows on its vertical page, linked to the case study",
   }
 });
 
+test("every business-type page has the steps, the prices, its own FAQ and its guide summary", async ({
+  page,
+}) => {
+  const types = await businessTypePaths(page);
+  expect(types.length).toBeGreaterThan(0);
+  for (const path of types) {
+    await page.goto(path);
+    for (const id of ["how", "pricing", "faq"]) {
+      await expect(page.locator(`section#${id}`), `${path} #${id}`).toHaveCount(1);
+    }
+    expect(await page.locator("#faq details").count(), path).toBeGreaterThanOrEqual(3);
+    await expect(page.locator("#guide-h"), path).toHaveCount(1);
+  }
+});
+
 test("photo of Assane on the about page and the home page, loaded and described", async ({
   page,
 }) => {
@@ -630,6 +648,19 @@ test("structured data: site name on home, breadcrumbs and Article/Service where 
     );
   };
   expect(await types("/")).toContain("WebSite");
+  // FAQPage wherever questions are shown, and its text matches what visitors read.
+  for (const path of ["/", "/fr/", ...(await businessTypePaths(page))]) {
+    expect(await types(path), path).toContain("FAQPage");
+    const visible = await page.locator("#faq summary").allTextContents();
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const faq = blocks
+      .flatMap((b) => [JSON.parse(b)].flat())
+      .find((d: { "@type": string }) => d["@type"] === "FAQPage");
+    expect(
+      faq.mainEntity.map((q: { name: string }) => q.name),
+      path,
+    ).toEqual(visible.map((s) => s.replace(/\+\s*$/, "").trim()));
+  }
   for (const path of await sitemapPaths(page)) {
     const nested = path.split("/").filter(Boolean).length - (path.startsWith("/fr/") ? 1 : 0);
     if (nested < 2) continue; // Only pages below a section: /for/x/, /work/x/, guides.
