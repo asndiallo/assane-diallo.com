@@ -3,6 +3,7 @@ import { type CollectionEntry, render } from "astro:content";
 import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryAlternates, entryLocale, entryPath, sibling } from "../../lib/content.ts";
+import { ogCards, ogProps } from "../../lib/og.ts";
 import { articleSchema, breadcrumbSchema } from "../../lib/schema.ts";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import ListingCard from "../ListingCard.astro";
@@ -27,11 +28,13 @@ const reviewedText = reviewed.toLocaleDateString(locale, { dateStyle: "long", ti
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-label");
 
 const guidePath = entryPath("guides", entry);
+const og = ogProps(guidePath, ogCards.guide(entry));
 const article = articleSchema({
   headline: h1,
   description,
   path: guidePath,
   locale,
+  image: og.ogImage,
   datePublished: published,
   dateModified: reviewed,
 });
@@ -51,6 +54,7 @@ const boxH2 = "text-2xl";
   locale={locale}
   alternates={alternates}
   ogType="article"
+  {...og}
   jsonLd={[article, breadcrumbs]}
 >
   <p class="mt-4 text-sm text-muted" data-draft={draft || undefined}>

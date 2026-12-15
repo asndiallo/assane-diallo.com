@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryAlternates, entryKey, entryLocale, entryPath, getLocalized, sibling } from "../../lib/content.ts";
+import { ogCards, ogProps } from "../../lib/og.ts";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "../../lib/schema.ts";
 import BulletList from "../BulletList.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
@@ -43,6 +44,7 @@ const jsonLd = [
   lead={v.intro}
   locale={locale}
   alternates={alternates}
+  {...ogProps(path, ogCards.vertical(entry))}
   jsonLd={jsonLd}
 >
   <div class="mt-8"><CtaWhatsApp t={t} /></div>

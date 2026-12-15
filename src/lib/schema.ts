@@ -1,5 +1,6 @@
 import { pricing, SITE_NAME, SITE_URL, site } from "../config.ts";
 import { getDictionary, type Locale, locales, staticRoutes } from "../i18n/index.ts";
+import { ogImagePath } from "./og.ts";
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 const businessId = `${SITE_URL}/#business`;
@@ -31,7 +32,7 @@ export function professionalServiceSchema(description: string): Record<string, u
     name: businessName,
     description,
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og-default.png`,
+    image: abs(ogImagePath(staticRoutes.home.en)),
     areaServed: { "@type": "Country", name: site.areaServed },
     availableLanguage: ["English", "French"],
     priceRange: `$${Math.min(...prices)}–$${Math.max(...prices)} setup`,
