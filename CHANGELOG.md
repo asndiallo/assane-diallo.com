@@ -12,7 +12,7 @@ merge date.
 ### Added
 
 - Business-type pages (EN and FR): the steps and prices from the home page, 4 questions owners
-  in that trade ask (drawn from the guide) beside the guide's "In 30 seconds" card, and one
+  in that trade ask (drawn from the guide) beside a short card for the guide, and one
   closing call to action on the brand band. FAQPage markup here and on the home FAQ. About: a
   "How I work" checklist built from promises the site already makes, and links to client work,
   free resources, software work, LinkedIn and GitHub under the photo (PLAN.md D42).

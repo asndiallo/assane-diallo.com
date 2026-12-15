@@ -15,7 +15,7 @@ const aside = Astro.slots.has("aside");
 ---
 
 <Section id={id} heading={heading}>
-  <div class:list={["mt-8", aside && "grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16"]}>
+  <div class:list={["mt-8", aside && "grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16"]}>
     <div class="measure divide-y divide-line border-y border-line">
       {
         items.map((item) => (

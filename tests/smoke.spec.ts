@@ -508,7 +508,7 @@ test("the headline result shows on its vertical page, linked to the case study",
   }
 });
 
-test("every business-type page has the steps, the prices, its own FAQ and its guide summary", async ({
+test("every business-type page has the steps, the prices, its own FAQ and its guide card", async ({
   page,
 }) => {
   const types = await businessTypePaths(page);

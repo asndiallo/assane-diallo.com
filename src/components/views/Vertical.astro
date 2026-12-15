@@ -77,14 +77,14 @@ const jsonLd = [
     <Pricing t={t} />
     <Faq heading={v.faq.h2} items={v.faq.items}>
       {
-        // The answers come from the guide: its "In 30 seconds" sits beside them, one tap from the rest.
+        // The answers come from the guide, so it sits beside them. Kept short (title, intro, link)
+        // so the card stays about as tall as the closed questions.
         guide && (
           <section slot="aside" class="ink-card" aria-labelledby="guide-h">
             <p class="text-sm font-semibold text-brand">{t.vertical.guideLabel}</p>
             <h3 id="guide-h" class="mt-1 text-2xl">{guide.data.h1}</h3>
-            <p class="mt-5 font-semibold">{t.guide.summaryH2}</p>
-            <ol class="mt-2 list-decimal space-y-2 pl-6">{guide.data.summary.map((item) => <li>{item}</li>)}</ol>
-            <p class="mt-5">
+            <p class="mt-3 text-muted">{guide.data.lead}</p>
+            <p class="mt-4">
               <a href={entryPath("guides", guide)}>{t.vertical.guideLink}</a>
             </p>
           </section>
