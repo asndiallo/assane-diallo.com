@@ -65,7 +65,7 @@ Everything below is my draft. Approve or change it before merging:
 - [ ] **New prices**: Get Found $300 setup (standard $450), Get Booked $650 (standard $1,000); monthly $79 / $129 (standard $99 / $179), included in the package, cancel anytime. Check the FAQ, pricing notes and step 3 wording.
 - [ ] **2 new business-type pages**, EN and FR (`src/content/verticals/{en,fr}/`): home services, auto repair. Check each "What I won't do" promise is one you'll keep.
 - [ ] **Business types page** (`/for/`, `/fr/pour/`): heading, intro and "Don't see your kind of business?" line
-- [ ] **Held until a credential-check process exists**: home health care, clinics & med spas, daycares, tax & immigration (drafts on branch `parked/credentialed-verticals`). Decide how you'll verify a client's licence (state care licence, medical licence, childcare licence, PTIN / enrolled agent / DOJ accreditation) before publishing.
+- [ ] **Held until a credential-check process exists**: home health care, clinics & med spas, daycares, tax & immigration (drafts on branch `parked/credentialed-verticals`). The check is drafted in PLAN.md §12 (D43): approve or edit it, then un-park one type at a time (guide and FAQ first).
 - [ ] **Monthly scope and hosting (PLAN.md D25)**: check the monthly lists on both price cards, the new notes, the two new FAQ answers ("What do you do every month?", "If I cancel, do I keep my website?") and the terms changes (hosting, 30-day handover, upgrade credit, 2-business-day requests), EN and FR
 - [x] **Stripe catalog (PLAN.md D25)**: product descriptions and upgrade-credit coupons, live and test (2026-10-30)
 - [ ] **Upgrade flow**: run the Get Found → Get Booked upgrade once in test mode (STRIPE-SETUP.md) before the first real one

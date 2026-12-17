@@ -11,6 +11,10 @@ merge date.
 
 ### Added
 
+- PLAN.md §12 and D43: the credential check each client in a held business type (home health
+  care, clinics & med spas, daycares, tax & immigration) must pass, with the official lookup for
+  each. Nothing published changes.
+
 - Per-page link previews: each business type and each guide gets its own 1200×630 card (its
   title, the business type or "Free guide", the map pin), drawn at build time with satori and
   resvg from bundled open-licence fonts. Other pages share a card per language, so French pages
