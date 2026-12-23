@@ -119,6 +119,8 @@ merge date.
 - Dependencies: astro 7.4.7, markdown-satteri 0.4.7, Tailwind 4.3.4, Biome 2.6.5, Wrangler
   4.156.1. A pnpm override keeps rolldown's optional wasm binding off the @emnapi 2.0 beta,
   which broke `astro check`; Markdown files gain a blank line before lists (Biome).
+- Dependencies: astro 7.5.2. The packages behind `astro check` (`@astrojs/language-server` 2.17.5,
+  `astro2tsx` 0.1.6) now bring their own matching @emnapi pair, so the rolldown override is gone.
 - Dependencies: Biome 2.6.7, Lighthouse CI and Playwright (dev group). Biome now indents
   task-list continuation lines past the checkbox, so `STRIPE-SETUP.md` is reformatted.
 - Prices: both packages now include a monthly reminder to ask for reviews, with new reviews
