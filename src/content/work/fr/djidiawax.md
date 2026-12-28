@@ -6,6 +6,7 @@ status: in-progress
 homepage: false
 summary: "Une boutique de mode refaite pour le téléphone : pages 10 fois plus légères, paiement corrigé, avis avec photos, Google mieux guidé. Résultats à venir."
 consent: true
+published: 2026-10-18
 disclosure: "Transparence : la propriétaire de Djidiawax est ma sœur."
 website: https://djidiawax.com/
 services:

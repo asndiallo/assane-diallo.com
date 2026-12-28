@@ -5,6 +5,10 @@ export const defaultLocale: Locale = "en";
 /** A page's URL in each locale it exists in. hreflang, the sitemap and the language switch read this. */
 export type Alternates = Partial<Record<Locale, string>>;
 
+/** The x-default hreflang target among a page's versions: the default locale, else the first. */
+export const xDefaultOf = <T extends { locale: Locale }>(versions: T[]): T | undefined =>
+  versions.find((v) => v.locale === defaultLocale) ?? versions[0];
+
 export const localeMeta = {
   en: { name: "English", ogLocale: "en_US" },
   fr: { name: "Français", ogLocale: "fr_FR" },

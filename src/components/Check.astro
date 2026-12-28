@@ -1,0 +1,20 @@
+---
+/** The check mark used for what a package includes and for promises. Decorative: the text says it. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  class:list={["shrink-0 text-brand", className]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12.5 4.5 4.5L19 7.5" />
+</svg>

@@ -3,6 +3,7 @@ import { SITE_URL } from "../../config.ts";
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { bookingHref, whatsappDisplay } from "../../lib/contact.ts";
+import { breadcrumbSchema } from "../../lib/schema.ts";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import Link from "../Link.astro";
 
@@ -43,6 +44,12 @@ const heading = "mt-14 text-2xl sm:text-3xl";
   lead={copy.lead(total)}
   locale={locale}
   alternates={staticRoutes.checklist}
+  jsonLd={[
+    breadcrumbSchema(locale, [
+      { name: t.resources.h1, path: staticRoutes.resources[locale] },
+      { name: copy.h1, path: staticRoutes.checklist[locale] },
+    ]),
+  ]}
 >
   <div class="measure">
     <div class="mt-8 border-l-8 border-sun pl-6">

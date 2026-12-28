@@ -8,10 +8,11 @@ import {
   localeMeta,
   locales,
   staticRoutes,
+  xDefaultOf,
 } from "./locales.ts";
 
 export type { Alternates, Dictionary, Locale };
-export { collectionBase, defaultLocale, localeMeta, locales, staticRoutes };
+export { collectionBase, defaultLocale, localeMeta, locales, staticRoutes, xDefaultOf };
 
 const dictionaries: Record<Locale, Dictionary> = { en, fr };
 

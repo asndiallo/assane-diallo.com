@@ -2,6 +2,7 @@
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryPath, getGuides } from "../../lib/content.ts";
+import { breadcrumbSchema } from "../../lib/schema.ts";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 
 interface Props {
@@ -34,6 +35,7 @@ const groups = [
   lead={copy.lead}
   locale={locale}
   alternates={staticRoutes.resources}
+  jsonLd={[breadcrumbSchema(locale, [{ name: copy.h1, path: staticRoutes.resources[locale] }])]}
 >
   {
     groups.map((group) => (

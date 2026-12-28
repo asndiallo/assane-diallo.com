@@ -3,6 +3,7 @@ import { type CollectionEntry, render } from "astro:content";
 import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryAlternates, entryLocale, entryPath, sibling } from "../../lib/content.ts";
+import { ogCards, ogProps } from "../../lib/og.ts";
 import { articleSchema, breadcrumbSchema } from "../../lib/schema.ts";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import ListingCard from "../ListingCard.astro";
@@ -11,7 +12,7 @@ interface Props {
   entry: CollectionEntry<"guides">;
 }
 const { entry } = Astro.props;
-const { title, description, h1, lead, reviewed, draft, summary, listing } = entry.data;
+const { title, description, h1, lead, published, reviewed, draft, summary, listing } = entry.data;
 const locale = entryLocale(entry);
 const t = getDictionary(locale);
 const { Content, headings } = await render(entry);
@@ -27,9 +28,17 @@ const reviewedText = reviewed.toLocaleDateString(locale, { dateStyle: "long", ti
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-label");
 
 const guidePath = entryPath("guides", entry);
-const article = articleSchema({ headline: h1, description, path: guidePath, locale, dateModified: reviewed });
-const breadcrumbs = breadcrumbSchema([
-  { name: t.caseStudy.home, path: staticRoutes.home[locale] },
+const og = ogProps(guidePath, ogCards.guide(entry));
+const article = articleSchema({
+  headline: h1,
+  description,
+  path: guidePath,
+  locale,
+  image: og.ogImage,
+  datePublished: published,
+  dateModified: reviewed,
+});
+const breadcrumbs = breadcrumbSchema(locale, [
   { name: t.guide.types, path: staticRoutes.verticals[locale] },
   { name: vertical.data.name, path: verticalUrl },
   { name: h1, path: guidePath },
@@ -45,6 +54,7 @@ const boxH2 = "text-2xl";
   locale={locale}
   alternates={alternates}
   ogType="article"
+  {...og}
   jsonLd={[article, breadcrumbs]}
 >
   <p class="mt-4 text-sm text-muted" data-draft={draft || undefined}>
@@ -53,7 +63,7 @@ const boxH2 = "text-2xl";
 
   <div class="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
     <div class="min-w-0">
-      <section class="measure rounded-2xl border-2 border-ink p-6 shadow-[6px_6px_0_var(--color-ink)]" aria-labelledby="summary">
+      <section class="measure ink-card" aria-labelledby="summary">
         <h2 id="summary" class={boxH2}>{t.guide.summaryH2}</h2>
         <ol class="mt-4 list-decimal space-y-2 pl-6">{summary.map((item) => <li>{item}</li>)}</ol>
       </section>

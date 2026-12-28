@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { locales } from "../i18n/index.ts";
+import { locales, xDefaultOf } from "../i18n/index.ts";
 import { getPageGroups } from "../lib/routes.ts";
 
 export const GET: APIRoute = async ({ site }) => {
@@ -9,10 +9,12 @@ export const GET: APIRoute = async ({ site }) => {
       const path = paths[locale];
       return path ? [{ locale, href: abs(path), lastmod: lastmod[locale] }] : [];
     });
-    // Each language version is its own <url>, listing every version (itself included).
+    // Each language version is its own <url>, listing every version (itself included) and
+    // x-default, the same set as the page's own hreflang tags in Base.astro.
+    const xDefault = xDefaultOf(versions);
     const links =
       versions.length > 1
-        ? versions
+        ? [...versions, ...(xDefault ? [{ ...xDefault, locale: "x-default" }] : [])]
             .map((v) => `<xhtml:link rel="alternate" hreflang="${v.locale}" href="${v.href}"/>`)
             .join("")
         : "";

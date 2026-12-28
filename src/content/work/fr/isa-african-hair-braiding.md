@@ -5,6 +5,7 @@ vertical: braiding-salons
 summary: "Fiche Google revendiquée et corrigée, site rapide et alertes de réservation gratuites pour un salon de tresses. 450 appels depuis sa fiche en 3 mois."
 highlight: "450 appels depuis sa fiche en 3 mois."
 consent: true
+published: 2026-10-18
 disclosure: "Transparence : Isa, la propriétaire, est ma cousine."
 resultsNote: "Sa fiche Google n'avait jamais été revendiquée, donc il n'y a pas de chiffre d'avant à comparer. Ce sont les totaux des 3 derniers mois, pas un avant-après."
 website: https://isabraiding.com/

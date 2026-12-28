@@ -2,6 +2,7 @@
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { bookingHref } from "../../lib/contact.ts";
+import { breadcrumbSchema } from "../../lib/schema.ts";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
 import Link from "../Link.astro";
 
@@ -31,6 +32,12 @@ const note = "mt-4 text-muted";
   lead={copy.lead}
   locale={locale}
   alternates={staticRoutes.reviewLink}
+  jsonLd={[
+    breadcrumbSchema(locale, [
+      { name: t.resources.h1, path: staticRoutes.resources[locale] },
+      { name: copy.h1, path: staticRoutes.reviewLink[locale] },
+    ]),
+  ]}
 >
   <div class="measure">
     <div class="mt-8 border-l-8 border-sun pl-6">

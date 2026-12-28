@@ -16,7 +16,6 @@ pnpm lhci         # Lighthouse CI, mobile, ≥ 0.95 in all four categories (CI: 
 pnpm lhci:local   # same pages and gate, 1 run/page in parallel shards (used by `check`)
 pnpm linkcheck    # linkinator on dist/
 pnpm check        # all of the above, in order. Run before saying "done".
-pnpm og           # regenerate public/og-default.png
 pnpm verify:domain  # post-deploy checks of the live domain (curl, no secrets)
 pnpm exec wrangler dev     # serve dist/ like production (headers, redirects, 404)
 ```
@@ -29,6 +28,7 @@ Port 4321 is often taken by another local project. Tests use 4399.
 - `src/i18n/en.ts` / `fr.ts`: all UI and home copy (fr is typed as the en dictionary). `src/i18n/locales.ts`: locales and URLs per locale. Pages pass `alternates` to `Base.astro`; hreflang, sitemap and the language switch all read them.
 - `src/content/{work,verticals}/{en,fr}/<key>.md`: same key = same page translated. `urlSlug` overrides the URL segment (never `slug`: Astro uses it as the id). Page bodies are `src/components/views/*`; `src/pages/**` are thin per-locale wrappers.
 - Theme: `light-dark()` tokens in `global.css`; `ThemeToggle.astro` + an inline head script (no flash). Use tokens (`text-on-brand`, `bg-band`…), never raw `text-white`.
+- Link previews: `src/lib/og.ts` says which pages get their own card and what it says (alt text included); `og-render.ts` draws it at build time; served at `/og/<page path>.png`. Others share their language's home card. Case studies use the client screenshot.
 - `src/lib/routes.ts`: list of indexable pages. It feeds `sitemap.xml`, which feeds the Playwright tests.
 - Copy source of truth: the owner's `site-copy.md`. Decisions: `PLAN.md` §0. Open items: `TODO.md`.
 

@@ -1,11 +1,13 @@
 ---
 import { getImage } from "astro:assets";
 import portrait from "../../assets/people/assane-diallo.jpg";
-import { SITE_URL } from "../../config.ts";
+import { SITE_URL, site } from "../../config.ts";
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { personSchema } from "../../lib/schema.ts";
+import BulletList from "../BulletList.astro";
 import CtaWhatsApp from "../CtaWhatsApp.astro";
+import Link from "../Link.astro";
 import Portrait from "../Portrait.astro";
 
 interface Props {
@@ -17,6 +19,14 @@ const copy = t.aboutPage;
 // A plain JPEG for structured data: search engines want a stable, widely supported image URL.
 const schemaPhoto = await getImage({ src: portrait, width: 800, format: "jpg" });
 const person = { ...personSchema, image: new URL(schemaPhoto.src, SITE_URL).href };
+// Proof and profiles, one tap away: client work, the free guides, the software work, Assane's accounts.
+const more: { href: string; label: string; rel?: string; hreflang?: string }[] = [
+  { href: staticRoutes.work[locale], label: t.work.h1 },
+  { href: staticRoutes.resources[locale], label: t.resources.h1 },
+  { href: staticRoutes.engineering.en, label: copy.engineeringLink, hreflang: "en" },
+  { href: site.social.linkedin, label: "LinkedIn", rel: "me" },
+  { href: site.social.github, label: "GitHub", rel: "me" },
+];
 ---
 
 <Page
@@ -28,17 +38,34 @@ const person = { ...personSchema, image: new URL(schemaPhoto.src, SITE_URL).href
   ogType="profile"
   jsonLd={[{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: person }]}
 >
-  <div class="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
-    <div class="w-56 sm:w-64 lg:order-last lg:w-full">
+  <!-- Phones: photo, story, links. Wide screens: story on the left; photo, then links, on the right. -->
+  <div class="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+    <div class="w-56 sm:w-64 lg:col-start-2 lg:row-start-1 lg:w-full">
       <Portrait alt={t.photoAlt} size="lg" eager />
     </div>
-    <div class="measure space-y-4 text-lg">
-      {copy.paragraphs.map((p) => <p>{p}</p>)}
+    <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      <div class="measure space-y-4 text-lg">
+        {copy.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <section class="measure mt-12 rounded-2xl bg-wash p-6 sm:p-8" aria-labelledby="how-h">
+        <h2 id="how-h" class="text-3xl">{copy.howH2}</h2>
+        <BulletList items={copy.how} marker="check" class="mt-6" />
+      </section>
     </div>
+    <nav class="lg:col-start-2 lg:row-start-2" aria-labelledby="more-h">
+      <h2 id="more-h" class="text-xl">{copy.moreLabel}</h2>
+      <ul class="mt-4 divide-y divide-line border-y border-line">
+        {
+          more.map((m) => (
+            <li>
+              <Link href={m.href} rel={m.rel} hreflang={m.hreflang} class="flex min-h-11 items-center py-2">
+                {m.label}
+              </Link>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
-  <p class="mt-12">
-    {copy.engineering}{" "}
-    <a href={staticRoutes.engineering.en} hreflang="en">{copy.engineeringLink}</a>.
-  </p>
-  <div class="mt-8"><CtaWhatsApp t={t} /></div>
+  <div class="mt-12"><CtaWhatsApp t={t} /></div>
 </Page>
