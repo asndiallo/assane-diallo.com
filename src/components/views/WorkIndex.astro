@@ -4,7 +4,6 @@ import Page from "../../layouts/Page.astro";
 import { getLocalized } from "../../lib/content.ts";
 import { breadcrumbSchema } from "../../lib/schema.ts";
 import CaseStudyCard from "../CaseStudyCard.astro";
-import CtaWhatsApp from "../CtaWhatsApp.astro";
 
 interface Props {
   locale: Locale;
@@ -37,5 +36,4 @@ const FIRST_ROW = 3;
       <p class="measure mt-10">{t.work.empty}</p>
     )
   }
-  <div class="mt-12"><CtaWhatsApp t={t} /></div>
 </Page>

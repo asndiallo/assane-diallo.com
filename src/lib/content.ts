@@ -2,10 +2,10 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import { SHOW_DRAFTS } from "astro:env/server";
 import { type Alternates, collectionBase, type Locale } from "../i18n/index.ts";
 
-type Localized = "work" | "verticals" | "guides";
+type Localized = "work" | "guides";
 
-/** Appended after the slug: a guide lives under its business type, e.g. /for/restaurants/guide/. */
-const pathSuffix: Record<Localized, string> = { work: "", verticals: "", guides: "guide/" };
+/** Appended after the slug: a guide lives at /for/restaurants/guide/. */
+const pathSuffix: Record<Localized, string> = { work: "", guides: "guide/" };
 
 /**
  * Content lives in src/content/<collection>/<locale>/<key>.md. The same <key> in two locales is
@@ -46,9 +46,7 @@ export async function getLocalized<C extends Localized>(
   locale: Locale,
 ): Promise<CollectionEntry<C>[]> {
   const entries = await getVisible(collection, (e) => split(e.id).locale === locale);
-  // Guides have no display order: one per business type.
-  const order = (e: CollectionEntry<Localized>) => ("order" in e.data ? e.data.order : 0);
-  return entries.sort((a, b) => order(a) - order(b));
+  return entries.sort((a, b) => a.data.order - b.data.order);
 }
 
 /** URLs of every translation of an entry (including itself). */
@@ -67,20 +65,4 @@ export async function staticPathsFor<C extends Localized>(collection: C, locale:
     params: { slug: entrySlug(entry) },
     props: { entry },
   }));
-}
-
-/** The entry with the same key in another collection and the same locale (a vertical's guide). */
-export async function sibling<C extends Localized>(
-  collection: C,
-  entry: CollectionEntry<Localized>,
-): Promise<CollectionEntry<C> | undefined> {
-  const [match] = await getVisible(collection, (e) => e.id === entry.id);
-  return match;
-}
-
-/** Guides in business-type order (guides have no order of their own: one per business type). */
-export async function getGuides(locale: Locale): Promise<CollectionEntry<"guides">[]> {
-  const verticals = await getLocalized("verticals", locale);
-  const guides = await Promise.all(verticals.map((v) => sibling("guides", v)));
-  return guides.filter((guide) => guide !== undefined);
 }

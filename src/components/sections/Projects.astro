@@ -1,0 +1,45 @@
+---
+import type { Dictionary } from "../../i18n/index.ts";
+import Link from "../Link.astro";
+import Section from "../Section.astro";
+
+/** Software projects: the main ones as cards, the earlier ones as a short list. */
+interface Props {
+  t: Dictionary;
+}
+const { projects } = Astro.props.t.home;
+---
+
+<Section id="projects" heading={projects.h2} band="wash">
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    {
+      projects.items.map((p) => (
+        <article class="rounded-2xl border border-line bg-paper p-6">
+          <h3>{p.name}</h3>
+          <p class="mt-2 text-muted">{p.body}</p>
+          {p.stack && (
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label={projects.stack}>
+              {p.stack.map((s) => (
+                <li class="rounded-full bg-wash px-3 py-0.5 text-sm">{s}</li>
+              ))}
+            </ul>
+          )}
+          {p.link && <p class="mt-4"><Link href={p.link.href}>{p.link.label}</Link></p>}
+        </article>
+      ))
+    }
+  </div>
+
+  <h3 class="mt-14 text-2xl">{projects.earlierH2}</h3>
+  <ul class="mt-6 grid gap-6 md:grid-cols-3">
+    {
+      projects.earlier.map((p) => (
+        <li>
+          <h4 class="font-semibold">{p.name}</h4>
+          <p class="mt-1 text-muted">{p.body}</p>
+          {p.link && <p class="mt-2"><Link href={p.link.href}>{p.link.label}</Link></p>}
+        </li>
+      ))
+    }
+  </ul>
+</Section>

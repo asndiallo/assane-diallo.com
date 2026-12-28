@@ -1,5 +1,7 @@
 # Billing with Stripe: assane-diallo.com
 
+> **Retired on 2026-12-27 (PLAN.md D44):** the packages are no longer sold. Kept for reference.
+
 The runbook for how clients are billed. Everything runs from the Stripe Dashboard: the site has no
 checkout, no Stripe key and no Stripe script. A client says yes in WhatsApp after the free
 check-up, then gets a quote or an invoice by email from Stripe.

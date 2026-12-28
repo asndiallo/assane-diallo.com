@@ -5,7 +5,6 @@ import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 import { entryAlternates, entryLocale, entryPath } from "../../lib/content.ts";
 import { articleSchema, breadcrumbSchema } from "../../lib/schema.ts";
-import CtaWhatsApp from "../CtaWhatsApp.astro";
 import Link from "../Link.astro";
 import Testimonial from "../Testimonial.astro";
 
@@ -133,5 +132,4 @@ const breadcrumbs = breadcrumbSchema(locale, [
       </div>
     )
   }
-  <div class="mt-12"><CtaWhatsApp t={t} /></div>
 </Page>

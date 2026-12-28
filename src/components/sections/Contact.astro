@@ -1,30 +1,25 @@
 ---
+import { site } from "../../config.ts";
 import { type Dictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
-import { bookingHref } from "../../lib/contact.ts";
-import ContactForm from "../ContactForm.astro";
-import CtaWhatsApp from "../CtaWhatsApp.astro";
 import EmailLink from "../EmailLink.astro";
 import Link from "../Link.astro";
 import Section from "../Section.astro";
-import Todo from "../Todo.astro";
 
 interface Props {
   t: Dictionary;
   locale: Locale;
 }
 const { t, locale } = Astro.props;
-const booking = bookingHref();
 ---
 
 <Section id="contact" heading={t.home.contact.h2} band="brand">
   <p class="measure mt-4 text-lg">{t.home.contact.body}</p>
-  <div class="mt-8"><CtaWhatsApp t={t} variant="inverse" /></div>
+  <div class="mt-8">
+    <EmailLink locale={locale} class="btn bg-paper text-brand hover:bg-wash hover:text-brand-strong">{t.cta.email}</EmailLink>
+  </div>
   <ul class="mt-6 space-y-2">
-    <li><EmailLink>{t.cta.email}</EmailLink></li>
-    <li>
-      {booking ? <Link href={booking}>{t.cta.booking}</Link> : <>{t.cta.booking}: <Todo label="booking link in src/config.ts" /></>}
-    </li>
+    <li><Link href={site.social.linkedin} rel="me">LinkedIn</Link></li>
+    <li><Link href={site.social.github} rel="me">GitHub</Link></li>
   </ul>
   <p class="mt-6 text-sm"><a href={staticRoutes.privacy[locale]}>{t.home.contact.privacy}</a></p>
-  <ContactForm t={t} locale={locale} />
 </Section>

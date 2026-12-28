@@ -1,7 +1,6 @@
 ---
 business: Djidiawax
 location: Online shop in France
-vertical: online-shop
 status: in-progress
 homepage: false
 summary: "Rebuilt a fashion shop for phones: pages 10 times lighter, checkout fixes, photo reviews, clearer signals for Google. Results to come."

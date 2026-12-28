@@ -1,6 +1,6 @@
 # assane-diallo.com
 
-Local SEO and Google Business Profile setup for small businesses in the US.
+Portfolio of Assane Diallo, software engineer, with client case studies and free Google guides.
 Live at <https://assane-diallo.com>. The domain is set only in `src/config.ts` (`SITE_URL`).
 
 Static site: Astro 7, Tailwind 4, TypeScript strict. No client-side JavaScript, no cookies.
@@ -29,13 +29,11 @@ Locally it audits every page once, in parallel shards (about 2 min); CI takes th
 
 ## Configuration
 
-| What                                              | Where                                                                                                                                                                                                           |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Email, WhatsApp number, booking link, area served | `src/config.ts`                                                                                                                                                                                                 |
-| Prices and what each package includes             | `src/config.ts` → `pricing`                                                                                                                                                                                     |
-| Homepage and UI copy                              | `src/i18n/en.ts` and `src/i18n/fr.ts`                                                                                                                                                                           |
-| Contact form (optional)                           | env `PUBLIC_FORM_ENDPOINT`: a Formspree-style POST URL. No value means no form.                                                                                                                                 |
-| Analytics (cookieless)                            | Cloudflare Web Analytics: `CF_WEB_ANALYTICS_TOKEN` in `src/config.ts` (public token; `""` turns it off). Tests stub the beacon. Optional alternative: `PUBLIC_ANALYTICS=plausible` + `PUBLIC_PLAUSIBLE_DOMAIN`. |
+| What                    | Where                                                                                                                                                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain, email, profiles | `src/config.ts`                                                                                                                                                                                                 |
+| Homepage and UI copy    | `src/i18n/en.ts` and `src/i18n/fr.ts`                                                                                                                                                                           |
+| Analytics (cookieless)  | Cloudflare Web Analytics: `CF_WEB_ANALYTICS_TOKEN` in `src/config.ts` (public token; `""` turns it off). Tests stub the beacon. Optional alternative: `PUBLIC_ANALYTICS=plausible` + `PUBLIC_PLAUSIBLE_DOMAIN`. |
 
 For local builds, put env values in `.env` (git-ignored). For deploys, set them as repository **Variables** (Settings → Secrets and variables → Actions → Variables). None of them are secret.
 
@@ -51,11 +49,11 @@ Hosting is **Cloudflare Workers static assets** (`wrangler.jsonc`). The architec
 
 ## Languages and theme
 
-The site is in English (`/`) and French (`/fr/`), for small businesses in the US.
+The site is in English (`/`) and French (`/fr/`).
 
 - UI and home page copy: `src/i18n/en.ts` and `src/i18n/fr.ts`. `fr.ts` is typed as the English dictionary, so a missing French key fails `pnpm typecheck`.
-- URLs per language: `src/i18n/locales.ts` (`staticRoutes`, `collectionBase`). French URLs are translated (`/fr/realisations/`, `/fr/a-propos/`, `/fr/pour/…`).
-- hreflang, the sitemap and the language switch in the header all read the same alternates, so a page only links to translations that exist. A test fails if a page (other than `/engineering/`) is missing its French or English version.
+- URLs per language: `src/i18n/locales.ts` (`staticRoutes`, `collectionBase`). French URLs are translated (`/fr/realisations/`, `/fr/a-propos/`, `/fr/pour/…/guide/`).
+- hreflang, the sitemap and the language switch in the header all read the same alternates, so a page only links to translations that exist. A test fails if a page is missing its French or English version.
 - Theme: System / Light / Dark switch in the header. The choice is saved in the browser (`localStorage`, no cookies). Colours are `light-dark()` tokens in `src/styles/global.css`.
 
 ## Add a case study
@@ -69,12 +67,10 @@ The site is in English (`/`) and French (`/fr/`), for small businesses in the US
 
 business: 'Business name'
 location: City, ST # or "Online shop"
-vertical: braiding-salons # braiding-salons | restaurants | online-shop | other
 status: complete # or in-progress: "In progress" badge and a "results to come" note
 draft: false # true: hidden in production, shown in PR previews (SHOW_DRAFTS=true)
 homepage: true # false keeps it off the home page cards (e.g. online shops)
 summary: 'One plain sentence, ≤ 155 characters.'
-highlight: '450 calls from Google in 3 months.' # optional: word for word from summary; shown on the matching vertical page
 consent: true # required: the build fails without it
 website: https://example.com/ # optional
 services:
@@ -107,11 +103,11 @@ services:
 …
 ```
 
-The first three `homepage: true` entries (by `order`) fill the "My first clients" cards. Empty slots show a marked placeholder.
+The first three `homepage: true` entries with approved results (by `order`) show on the home page.
 
-## Add a vertical
+## Add a guide
 
-Create `src/content/verticals/en/<key>.md` and `src/content/verticals/fr/<key>.md` (copy the braiding-salons files). English is published at `/for/<key>/`, French at `/fr/pour/<urlSlug or key>/`. Both are linked from the home page and footer, and the sitemap and tests pick them up automatically. If case studies should use it, add the key to the `vertical` enum in `src/content.config.ts`.
+Create `src/content/guides/en/<key>.md` and `src/content/guides/fr/<key>.md` (copy the restaurants files). English is published at `/for/<key>/guide/`, French at `/fr/pour/<urlSlug or key>/guide/`. The resources page, sitemap and tests pick them up automatically.
 
 Use `urlSlug`, not `slug`, for a translated URL: Astro reserves `slug` as the entry id.
 

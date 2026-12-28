@@ -1,5 +1,8 @@
 # Guides: outlines (PLAN.md D34)
 
+> Since 2026-12-27 (PLAN.md D44) the business-type pages are gone and guides carry no check-up offer. The
+> rules on honesty, layout and yearly checks still apply.
+
 Draft outlines for the guides that sit next to the vertical pages. Nothing here is published.
 Each guide gets written from its outline, then approved by Assane (EN and FR) before it ships.
 Published: restaurants, home services, auto repair and braiding salons

@@ -7,7 +7,7 @@ import { renderOgImage } from "../../lib/og-render.ts";
 /** One link-preview PNG per page that has its own card (see ogPages in src/lib/og.ts). */
 export const getStaticPaths = (async () => {
   const homes = locales.map((locale) => ({ locale, path: staticRoutes.home[locale] }));
-  const pages = ogPages(await getVisible("verticals"), await getVisible("guides"), homes);
+  const pages = ogPages(await getVisible("guides"), homes);
   return pages.map(({ path, card }) => ({ params: { slug: ogImageSlug(path) }, props: card }));
 }) satisfies GetStaticPaths;
 

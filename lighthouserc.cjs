@@ -15,8 +15,8 @@ const pages = fs
   .filter((_, i) => i % shards === shard - 1);
 
 const min = (score) => ["error", { minScore: score }];
-// Pages that are noindex on purpose (404 and the form thank-you pages in each language).
-const NOINDEX = "(404\\.html|thanks/|fr/merci/)";
+// The page that is noindex on purpose.
+const NOINDEX = "404\\.html";
 
 const categories = {
   "categories:performance": min(0.95),

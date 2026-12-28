@@ -10,7 +10,7 @@ import { entryLocale, entryPath } from "./content.ts";
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
-/** Where a page's own preview image is served: /for/auto-repair/ → /og/for/auto-repair.png. */
+/** Where a page's own preview image is served: /for/auto-repair/guide/ → /og/for/auto-repair/guide.png. */
 export const ogImagePath = (pagePath: string): string =>
   `/og/${pagePath.replace(/^\/|\/$/g, "") || "home"}.png`;
 
@@ -20,7 +20,7 @@ export const ogImageSlug = (pagePath: string): string =>
 
 // A type, not an interface: Astro passes it as page props, which must be a plain record.
 export type OgCard = {
-  /** Short line above the title: the business type, or "Free guide". */
+  /** Short line above the title: "Free guide". */
   kicker?: string;
   title: string;
   /** One line under the title (the default card's promise). */
@@ -33,12 +33,8 @@ export const ogCards = {
     const t = getDictionary(locale);
     return { title: t.home.hero.h1, subtitle: t.home.meta.ogSubtitle };
   },
-  vertical: (entry: CollectionEntry<"verticals">): OgCard => ({
-    kicker: entry.data.name,
-    title: entry.data.h1,
-  }),
   guide: (entry: CollectionEntry<"guides">): OgCard => ({
-    kicker: getDictionary(entryLocale(entry)).vertical.guideLabel,
+    kicker: getDictionary(entryLocale(entry)).guide.label,
     title: entry.data.h1,
   }),
 };
@@ -55,11 +51,9 @@ export const ogProps = (pagePath: string, card: OgCard) => ({
 
 /** The pages that get their own card. Case studies use their client's screenshot instead. */
 export const ogPages = (
-  verticals: CollectionEntry<"verticals">[],
   guides: CollectionEntry<"guides">[],
   homes: readonly { locale: Locale; path: string }[],
 ): { path: string; card: OgCard }[] => [
   ...homes.map(({ locale, path }) => ({ path, card: ogCards.home(locale) })),
-  ...verticals.map((e) => ({ path: entryPath("verticals", e), card: ogCards.vertical(e) })),
   ...guides.map((e) => ({ path: entryPath("guides", e), card: ogCards.guide(e) })),
 ];

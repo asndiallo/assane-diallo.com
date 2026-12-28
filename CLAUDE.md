@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Offer site for Assane Diallo: local SEO and Google Business Profile packages for small businesses in the US. The home page and footer name no community; the African-owned focus lives on About, the braiding and restaurant pages, and Isa's case study (PLAN.md D24). It's a credibility page that turns a referral or a Google check into a WhatsApp conversation.
+Portfolio of Assane Diallo, software engineer, in English and French. It also keeps two client case studies and free Google guides for small businesses. The local SEO packages were retired on 2026-12-27 (PLAN.md D44): nothing on the site is for sale.
 
 Astro 7 (static) · Tailwind 4 · TypeScript strict · pnpm · Cloudflare Workers static assets, deployed by GitHub Actions.
 
@@ -24,20 +24,20 @@ Port 4321 is often taken by another local project. Tests use 4399.
 
 ## Where things live
 
-- `src/config.ts`: business facts (email, WhatsApp, booking link, prices, area served). Unknown values are `TODO`.
-- `src/i18n/en.ts` / `fr.ts`: all UI and home copy (fr is typed as the en dictionary). `src/i18n/locales.ts`: locales and URLs per locale. Pages pass `alternates` to `Base.astro`; hreflang, sitemap and the language switch all read them.
-- `src/content/{work,verticals}/{en,fr}/<key>.md`: same key = same page translated. `urlSlug` overrides the URL segment (never `slug`: Astro uses it as the id). Page bodies are `src/components/views/*`; `src/pages/**` are thin per-locale wrappers.
+- `src/config.ts`: domain, email, profiles. Unknown values are `TODO`.
+- `src/i18n/en.ts` / `fr.ts`: all UI and page copy, software projects included (fr is typed as the en dictionary). `src/i18n/locales.ts`: locales and URLs per locale. Pages pass `alternates` to `Base.astro`; hreflang, sitemap and the language switch all read them.
+- `src/content/{work,guides}/{en,fr}/<key>.md`: same key = same page translated. `urlSlug` overrides the URL segment (never `slug`: Astro uses it as the id). Page bodies are `src/components/views/*`; `src/pages/**` are thin per-locale wrappers.
 - Theme: `light-dark()` tokens in `global.css`; `ThemeToggle.astro` + an inline head script (no flash). Use tokens (`text-on-brand`, `bg-band`…), never raw `text-white`.
 - Link previews: `src/lib/og.ts` says which pages get their own card and what it says (alt text included); `og-render.ts` draws it at build time; served at `/og/<page path>.png`. Others share their language's home card. Case studies use the client screenshot.
 - `src/lib/routes.ts`: list of indexable pages. It feeds `sitemap.xml`, which feeds the Playwright tests.
-- Copy source of truth: the owner's `site-copy.md`. Decisions: `PLAN.md` §0. Open items: `TODO.md`.
+- Decisions: `PLAN.md` §0 (D44 wins over the older sales decisions). Open items: `TODO.md`.
 
 ## Hard rules (honesty)
 
 - **No invented proof.** No fake testimonials, metrics, logos or client names. A missing fact renders as `<Todo label="…">`, or `[TODO: …]` in markdown, and goes in TODO.md.
 - Case studies need `consent: true`. Results need a `source`. Only publish numbers the owner approved.
 - Approved claims only: the ecommerce sentence ("built and grew an SEO-driven ecommerce store to about 800 pages with no ad spend": no product category, no revenue), the Master's in Data Engineering & AI, and the Isa's African Hair Braiding work. Not approved: "grew up in Senegal".
-- No ranking or timeline guarantees. The FAQ says plainly that SEO takes months.
+- No ranking or timeline guarantees.
 - Never mention military service, rank or branch. No home address, spouse, or personal phone number. The old resume PDF is not published.
 - Never link `isahairbraiding.com`. It lapsed and now redirects to spam. The client site is `https://isabraiding.com`.
 - The email address never appears in the served HTML (no text, no `mailto:`, no JSON-LD). Use `EmailLink.astro`.
@@ -46,18 +46,17 @@ Port 4321 is often taken by another local project. Tests use 4399.
 - Drafts: case studies with `draft: true` never reach production (one filter in `src/lib/content.ts`); PR previews set `SHOW_DRAFTS=true`. `status: in-progress` only adds the "In progress" badge and note.
 - Language: `/` redirects French devices to `/fr/` (inline script in `src/lib/inline-scripts.ts`); a choice made with the header switch wins.
 - Security: hash-based CSP (Astro `security.csp`). Never add an `is:inline` script other than `src/lib/inline-scripts.ts` (it is hashed in astro.config.ts); use bundled `<script>` instead. Headers live in `public/_headers`, redirects in `public/_redirects`.
-- Market: US businesses only, in English and French. Online shops are a quiet side line ("audits by request"), never in the main pitch or home proof cards.
-- No spots-left counter. Prices are "starting at", with "final quote after a free check-up". Setup is paid once; the monthly part (updates + report) is included in every package, cancel anytime (`monthly` in each tier in `config.ts`). Never call it optional.
+- Nothing is for sale (D44): no prices, packages, WhatsApp, booking links or free check-ups. A test checks it.
 
 ## Technical rules
 
 - No client-side JS framework. No cookies, no consent banner. Analytics: Cloudflare Web Analytics beacon in every page (`CF_WEB_ANALYTICS_TOKEN` in config.ts; external script allowed by host in the CSP). Tests stub it and Lighthouse blocks it, so they never depend on Cloudflare.
 - One `<h1>` per page. Unique title (≤ 60) and description (≤ 155). Every page goes through `layouts/Base.astro`.
-- JSON-LD `ProfessionalService` has `areaServed` and **no address**.
+- JSON-LD describes a `Person`, never a business, and has **no address**.
 - A new page goes in `src/lib/routes.ts` (sitemap, hreflang groups, every smoke test) or passes `noindex`; a test fails otherwise. Internal links use the final URL with its trailing slash, never a redirected one.
-- Structured data comes from the builders in `src/lib/schema.ts`. Any page below a section gets a `BreadcrumbList`, plus the most specific type that fits (`Article` for guides and case studies, `Service` for business types). Never invent dates: `datePublished`/`dateModified` come from frontmatter only.
+- Structured data comes from the builders in `src/lib/schema.ts`. Any page below a section gets a `BreadcrumbList`, plus the most specific type that fits (`Article` for guides and case studies). Never invent dates: `datePublished`/`dateModified` come from frontmatter only.
 - System fonts only (zero layout shift). Colours come from `@theme` tokens in `src/styles/global.css`, which are AA-checked.
-- GitHub Actions are pinned to full commit SHAs with a `# vX.Y.Z` comment; Dependabot (`.github/dependabot.yml`) keeps them and npm packages current (weekly, with a cooldown). Never switch back to tags.
+- GitHub Actions are pinned to full commit SHAs with a `# vX.Y.Z` comment; Dependabot (`.github/dependabot.yml`) keeps them and npm packages current (monthly, with a cooldown). Never switch back to tags.
 - `develop` is protected by a ruleset: changes land through pull requests with CI (`check`) passing; no force pushes or deletion. Merge only after CI passes.
 - Add no dependency without a one-line justification in PLAN.md §2.
 - Small conventional commits. Run `pnpm check` before claiming done.

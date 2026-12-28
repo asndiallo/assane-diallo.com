@@ -12,20 +12,14 @@ const work = defineCollection({
         business: z.string(),
         /** City and state, or "Online shop in <country>". */
         location: z.string(),
-        vertical: z.enum(["braiding-salons", "restaurants", "online-shop", "other"]),
         /** in-progress: shows an "In progress" badge and a "results to come" note. */
         status: z.enum(["complete", "in-progress"]).default("complete"),
         /** Left out of production builds (no page, listing, sitemap entry or link); PR previews show it. */
         draft: z.boolean().default(false),
-        /** Show in the home page "My first clients" cards (local SEO work only). */
+        /** Show in the home page client-work section (needs approved results). */
         homepage: z.boolean().default(true),
         /** Card + meta description. Plain language, no numbers that the owner hasn't approved. */
         summary: z.string().max(155),
-        /**
-         * The headline result in one short sentence, shown on the matching vertical page.
-         * Word for word from `summary`, so it's already approved; the build checks.
-         */
-        highlight: z.string().optional(),
         /** The owner agreed to be named and to have this page published. Required to publish. */
         consent: z.literal(true),
         /** Any personal relationship with the client, shown on the card and the page. */
@@ -61,44 +55,11 @@ const work = defineCollection({
         published: z.coerce.date().optional(),
         order: z.number().default(0),
       })
-      .strict()
-      .refine((d) => !d.highlight || d.summary.includes(d.highlight), {
-        message: "highlight must be word for word from summary",
-        path: ["highlight"],
-      }),
-});
-
-const verticals = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/verticals" }),
-  schema: z
-    .object({
-      urlSlug: z.string().optional(),
-      /** Short name used in links, e.g. "Braiding salons". */
-      name: z.string(),
-      title: z.string().max(60),
-      description: z.string().max(155),
-      h1: z.string(),
-      intro: z.string(),
-      lookFor: z.object({ h2: z.string(), items: z.array(z.string()).min(3) }),
-      setup: z.object({ h2: z.string(), items: z.array(z.string()).min(3) }),
-      wontDo: z.object({ h2: z.string(), body: z.string() }),
-      /** Questions owners in this trade ask. Answers use only facts already sourced in its guide. */
-      faq: z.object({
-        h2: z.string(),
-        items: z
-          .array(z.object({ q: z.string(), a: z.string() }).strict())
-          .min(3)
-          .max(5),
-      }),
-      cta: z.string(),
-      order: z.number().default(0),
-    })
-    .strict(),
+      .strict(),
 });
 
 /**
- * Guides for one kind of business (PLAN.md D34). Same key as its vertical, served at
- * <vertical URL>guide/; `urlSlug` must match the vertical's in that locale.
+ * Free guides, one per kind of business (PLAN.md D34), served at /for/<slug>/guide/.
  */
 const guides = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/guides" }),
@@ -109,6 +70,8 @@ const guides = defineCollection({
       description: z.string().max(155),
       /** Short link name on the resources page, e.g. "Restaurant guide". */
       label: z.string().max(30),
+      /** Position on the resources page. */
+      order: z.number().default(0),
       h1: z.string(),
       lead: z.string(),
       /** The day the guide went live (from git history, never guessed): Article datePublished. */
@@ -130,4 +93,4 @@ const guides = defineCollection({
     .strict(),
 });
 
-export const collections = { work, verticals, guides };
+export const collections = { work, guides };

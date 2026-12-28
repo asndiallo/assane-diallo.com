@@ -27,11 +27,6 @@ async function sitemapPaths(page: Page): Promise<string[]> {
 /** Width and height from a PNG's header (IHDR), without an image library. */
 const pngSize = (png: Buffer): [number, number] => [png.readUInt32BE(16), png.readUInt32BE(20)];
 
-/** Business-type pages (/for/<type>/, /fr/pour/<type>/), from the sitemap. */
-async function businessTypePaths(page: Page): Promise<string[]> {
-  return (await sitemapPaths(page)).filter((p) => /^\/(fr\/pour|for)\/[^/]+\/$/.test(p));
-}
-
 /** Every built HTML page, as its URL path and contents (dist/ is what deploys). */
 function builtPages(): { path: string; html: string }[] {
   const dist = "dist";
@@ -49,36 +44,13 @@ test("sitemap lists the core pages", async ({ page }) => {
     "/",
     "/work/",
     "/about/",
-    "/engineering/",
-    "/for/",
+    "/resources/",
     "/fr/",
     "/fr/realisations/",
     "/fr/a-propos/",
-    "/fr/pour/",
+    "/fr/ressources/",
   ]) {
     expect(paths).toContain(path);
-  }
-  expect(paths.filter((p) => p.startsWith("/for/")).length).toBeGreaterThanOrEqual(2);
-  expect(paths.filter((p) => p.startsWith("/fr/pour/")).length).toBeGreaterThanOrEqual(2);
-  expect(paths).not.toContain("/thanks/");
-  expect(paths).not.toContain("/fr/merci/");
-});
-
-test("the business-types page links every business type, and the footer links to it", async ({
-  page,
-}) => {
-  const paths = await sitemapPaths(page);
-  for (const index of ["/for/", "/fr/pour/"]) {
-    // One level below the index: the business types, not their guides.
-    const expected = paths
-      .filter((p) => p.startsWith(index) && p !== index && !p.slice(index.length, -1).includes("/"))
-      .sort();
-    await page.goto(index);
-    const linked = await page
-      .locator("main li h2 a")
-      .evaluateAll((links) => links.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-    expect(linked.sort(), index).toEqual(expected);
-    await expect(page.locator(`footer a[href="${index}"]`), index).toHaveCount(1);
   }
 });
 
@@ -169,9 +141,8 @@ test("hreflang alternates point at pages that exist", async ({ page }) => {
   }
 });
 
-test("every page except /engineering/ exists in English and French", async ({ page }) => {
+test("every page exists in English and French", async ({ page }) => {
   for (const path of await sitemapPaths(page)) {
-    if (path === "/engineering/") continue;
     await page.goto(path);
     const langs = await page
       .locator('link[rel="alternate"][hreflang]:not([hreflang="x-default"])')
@@ -197,24 +168,6 @@ test("sitemap hreflang matches each page's own hreflang tags, x-default included
         )
     ).sort();
     expect(fromSitemap, loc).toEqual(fromPage);
-  }
-});
-
-test("home links straight to every business-type page", async ({ page }) => {
-  const allTypes = await businessTypePaths(page);
-  for (const [home, prefix] of [
-    ["/", "/for/"],
-    ["/fr/", "/fr/pour/"],
-  ] as const) {
-    const types = allTypes.filter((p) => p.startsWith(prefix));
-    expect(types.length, home).toBeGreaterThan(0);
-    await page.goto(home);
-    for (const path of types) {
-      await expect(
-        page.locator(`main a[href="${path}"]`).first(),
-        `${home} → ${path}`,
-      ).toBeAttached();
-    }
   }
 });
 
@@ -257,13 +210,11 @@ test("theme: follows the system, and a saved choice wins and persists", async ({
   expect(await background()).toBe("rgb(255, 255, 255)");
 });
 
-test("header: the current section is marked, and the check-up button opens WhatsApp", async ({
-  page,
-}) => {
+test("header: the current section is marked", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [path, name, state] of [
-    ["/for/", "Who I help", "page"],
-    ["/for/restaurants/guide/", "Who I help", "true"],
+    ["/resources/", "Free guides", "page"],
+    ["/work/isa-african-hair-braiding/", "Client work", "true"],
     ["/work/", "Client work", "page"],
     ["/about/", "About", "page"],
   ] as const) {
@@ -276,10 +227,6 @@ test("header: the current section is marked, and the check-up button opens Whats
   }
   await page.goto("/");
   await expect(nav.locator("[aria-current]")).toHaveCount(0);
-  const cta = page.locator('header [data-cta="whatsapp"]');
-  await expect(cta).toHaveAccessibleName(/Free check-up/);
-  const href = await cta.getAttribute("href");
-  if (href) expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
 });
 
 test("theme toggle is laid out before its script runs, so it never shifts the page", async ({
@@ -293,23 +240,6 @@ test("theme toggle is laid out before its script runs, so it never shifts the pa
   });
   await page.goto("/");
   await expect(page.locator("[data-theme-toggle]").first()).toBeVisible();
-});
-
-test("home has the WhatsApp CTA and ProfessionalService JSON-LD without an address", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const ctas = page.locator('[data-cta="whatsapp"]');
-  expect(await ctas.count()).toBeGreaterThanOrEqual(3);
-  const href = await ctas.first().getAttribute("href");
-  if (href) expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
-
-  const json = await page.locator('script[type="application/ld+json"]').first().textContent();
-  const data = JSON.parse(json ?? "[]") as Record<string, unknown>[];
-  const business = data.find((d) => d["@type"] === "ProfessionalService");
-  expect(business).toBeDefined();
-  expect(business?.areaServed).toBeTruthy();
-  expect(JSON.stringify(data)).not.toMatch(/"address"|streetAddress|"telephone"/);
 });
 
 test("keyboard: first Tab reaches the skip link, and the next Tab lands inside main", async ({
@@ -388,18 +318,30 @@ test("old /about.html is a real 301 to /about/", async ({ page }) => {
   expect(res.headers().location).toMatch(/\/about\/$/);
 });
 
-test("the old French home services URLs are real 301s to the renamed page and guide", async ({
+test("pages removed with the sales offer are single 301s to a page that exists", async ({
   page,
 }) => {
   for (const [from, to] of [
-    ["/fr/pour/depannage-et-entretien", "/fr/pour/services-a-domicile/"],
-    ["/fr/pour/depannage-et-entretien/", "/fr/pour/services-a-domicile/"],
+    ["/engineering/", "/"],
+    ["/for/", "/resources/"],
+    ["/for/restaurants/", "/for/restaurants/guide/"],
+    ["/fr/pour/", "/fr/ressources/"],
+    ["/fr/pour/salons-de-tresses/", "/fr/pour/salons-de-tresses/guide/"],
+    ["/fr/pour/depannage-et-entretien/", "/fr/pour/services-a-domicile/guide/"],
     ["/fr/pour/depannage-et-entretien/guide/", "/fr/pour/services-a-domicile/guide/"],
   ] as const) {
     const res = await page.request.get(from, { maxRedirects: 0 });
     expect(res.status(), from).toBe(301);
     expect(new URL(res.headers().location ?? "", "http://x").pathname, from).toBe(to);
-    expect((await page.request.get(to)).status(), to).toBe(200);
+    expect((await page.request.get(to, { maxRedirects: 0 })).status(), to).toBe(200);
+  }
+});
+
+test("nothing is for sale: no prices, WhatsApp links or free check-up offers", async ({ page }) => {
+  for (const path of await sitemapPaths(page)) {
+    const html = await (await page.request.get(path)).text();
+    expect(html, path).not.toMatch(/wa\.me|calendar\.app\.google|free check-up|bilan gratuit/i);
+    expect(html, path).not.toMatch(/Get Booked|Get Found|\$79|\$129/);
   }
 });
 
@@ -443,21 +385,6 @@ test("external links open in a new tab, safely, with a screen-reader hint", asyn
   }
 });
 
-test("prices read with spaces, in both languages", async ({ page }) => {
-  // Astro drops line breaks between tags; a glued price ("$79a month") is easy to miss.
-  for (const [path, pattern] of [
-    ["/", /\$\d[\d,]* a month \+ \$\d[\d,]* setup/],
-    ["/fr/", /\d[\d\s]*\u00a0\$ par mois \+ \d[\d\s]*\u00a0\$ de mise en place/],
-  ] as const) {
-    await page.goto(path);
-    const text = (await page.locator("#pricing article").first().textContent())?.replace(
-      /\s+/g,
-      (m) => (m.includes("\u00a0") ? "\u00a0" : " "),
-    );
-    expect(text, path).toMatch(pattern);
-  }
-});
-
 test("every guide has the summary, the listing, action boxes and its sources at the end", async ({
   page,
 }) => {
@@ -488,7 +415,7 @@ test("no draft (case study or guide) is published", async ({ page }) => {
 test("client quotes and results are shown with the relationship disclosure", async ({ page }) => {
   // A family quote or result without "is my cousin" nearby would mislead (FTC endorsement rules).
   let quotes = 0;
-  const proof = "[data-testimonial], [data-highlight]";
+  const proof = "[data-testimonial]";
   for (const path of await sitemapPaths(page)) {
     await page.goto(path);
     const missing = await page.locator(proof).evaluateAll((figures) => {
@@ -502,49 +429,19 @@ test("client quotes and results are shown with the relationship disclosure", asy
   expect(quotes).toBeGreaterThan(0);
 });
 
-test("the headline result shows on its vertical page, linked to the case study", async ({
-  page,
-}) => {
-  for (const path of ["/for/braiding-salons/", "/fr/pour/salons-de-tresses/"]) {
-    await page.goto(path);
-    const link = page.locator("[data-highlight] a").first();
-    await expect(link, path).toBeVisible();
-    expect((await page.request.get((await link.getAttribute("href")) ?? "")).status(), path).toBe(
-      200,
-    );
-  }
-});
-
-test("business types and guides get their own preview card; other pages share their language's", async ({
-  page,
-}) => {
+test("guides get their own preview card; other pages share their language's", async ({ page }) => {
   const ogOf = async (path: string) => {
     await page.goto(path);
     return (await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "";
   };
   for (const path of await sitemapPaths(page)) {
-    const own = /^\/(fr\/pour|for)\/[^/]+\/(guide\/)?$/.test(path);
+    const own = /^\/(fr\/pour|for)\/[^/]+\/guide\/$/.test(path);
     const caseStudy = /^\/(fr\/realisations|work)\/[^/]+\/$/.test(path);
     if (caseStudy) continue;
     const home = path.startsWith("/fr/") ? "fr" : "home";
     expect(await ogOf(path), path).toBe(
       own ? `${SITE}/og/${path.replace(/^\/|\/$/g, "")}.png` : `${SITE}/og/${home}.png`,
     );
-  }
-});
-
-test("every business-type page has the steps, the prices, its own FAQ and its guide card", async ({
-  page,
-}) => {
-  const types = await businessTypePaths(page);
-  expect(types.length).toBeGreaterThan(0);
-  for (const path of types) {
-    await page.goto(path);
-    for (const id of ["how", "pricing", "faq"]) {
-      await expect(page.locator(`section#${id}`), `${path} #${id}`).toHaveCount(1);
-    }
-    expect(await page.locator("#faq details").count(), path).toBeGreaterThanOrEqual(3);
-    await expect(page.locator("#guide-h"), path).toHaveCount(1);
   }
 });
 
@@ -656,13 +553,16 @@ test("nothing personal is published", async ({ page }) => {
     expect(html, path).not.toMatch(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
   }
   await page.goto("/");
-  await expect(page.locator("a[data-email]")).toHaveAttribute("href", /^mailto:/);
+  for (const link of await page.locator("a[data-email]").all()) {
+    await expect(link).toHaveAttribute("href", /^mailto:/);
+  }
+  expect(await page.locator("a[data-email]").count()).toBeGreaterThan(0);
 
   const resume = await page.request.get("/assets/docs/assane_diallo_software_engineer_cv.pdf");
   expect(resume.status()).toBe(404);
 });
 
-test("structured data: site name on home, breadcrumbs and Article/Service where expected", async ({
+test("structured data: site name and person on home, breadcrumbs and Article where expected", async ({
   page,
 }) => {
   const types = async (path: string): Promise<string[]> => {
@@ -672,29 +572,19 @@ test("structured data: site name on home, breadcrumbs and Article/Service where 
       [JSON.parse(b)].flat().map((d: { "@type": string }) => d["@type"]),
     );
   };
-  expect(await types("/")).toContain("WebSite");
-  // FAQPage wherever questions are shown, and its text matches what visitors read.
-  for (const path of ["/", "/fr/", ...(await businessTypePaths(page))]) {
-    expect(await types(path), path).toContain("FAQPage");
-    const visible = await page.locator("#faq summary").allTextContents();
-    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-    const faq = blocks
-      .flatMap((b) => [JSON.parse(b)].flat())
-      .find((d: { "@type": string }) => d["@type"] === "FAQPage");
-    expect(
-      faq.mainEntity.map((q: { name: string }) => q.name),
-      path,
-    ).toEqual(visible.map((s) => s.replace(/\+\s*$/, "").trim()));
+  for (const path of ["/", "/fr/"]) {
+    const found = await types(path);
+    expect(found, path).toContain("WebSite");
+    expect(found, path).toContain("Person");
+    // A portfolio, not a business listing (PLAN.md D44).
+    expect(found, path).not.toContain("ProfessionalService");
   }
   for (const path of await sitemapPaths(page)) {
     const nested = path.split("/").filter(Boolean).length - (path.startsWith("/fr/") ? 1 : 0);
-    if (nested < 2) continue; // Only pages below a section: /for/x/, /work/x/, guides.
+    if (nested < 2) continue; // Only pages below a section: /work/x/, guides.
     const found = await types(path);
     expect(found, path).toContain("BreadcrumbList");
-    expect(
-      found.some((t) => t === "Article" || t === "Service"),
-      path,
-    ).toBe(true);
+    expect(found, path).toContain("Article");
   }
   // lastmod, when present, is a plain date (sitemaps.org W3C format).
   const xml = await (await page.request.get("/sitemap.xml")).text();

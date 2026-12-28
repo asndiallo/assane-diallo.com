@@ -14,24 +14,20 @@ export const localeMeta = {
   fr: { name: "Français", ogLocale: "fr_FR" },
 } as const satisfies Record<Locale, { name: string; ogLocale: string }>;
 
-/** Fixed pages. A page missing a locale (engineering) simply has no translation. */
+/** Fixed pages. */
 export const staticRoutes = {
   home: { en: "/", fr: "/fr/" },
   work: { en: "/work/", fr: "/fr/realisations/" },
-  verticals: { en: "/for/", fr: "/fr/pour/" },
   about: { en: "/about/", fr: "/fr/a-propos/" },
-  thanks: { en: "/thanks/", fr: "/fr/merci/" },
   privacy: { en: "/privacy/", fr: "/fr/confidentialite/" },
-  terms: { en: "/terms/", fr: "/fr/conditions/" },
   checklist: { en: "/google-checklist/", fr: "/fr/checklist-google/" },
   reviewLink: { en: "/google-review-link/", fr: "/fr/lien-avis-google/" },
   resources: { en: "/resources/", fr: "/fr/ressources/" },
-  engineering: { en: "/engineering/" },
 } as const satisfies Record<string, Alternates>;
 
 /** URL prefix for content collections, per locale. Entry slugs are appended. */
 export const collectionBase = {
   work: staticRoutes.work,
-  verticals: staticRoutes.verticals,
-  guides: staticRoutes.verticals,
+  /** /for/<type>/guide/: the business-type pages are gone (PLAN.md D44), the guide URLs stay. */
+  guides: { en: "/for/", fr: "/fr/pour/" },
 } as const satisfies Record<string, Record<Locale, string>>;

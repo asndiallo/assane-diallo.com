@@ -1,8 +1,6 @@
 ---
-import { PUBLIC_FORM_ENDPOINT } from "astro:env/client";
 import { getDictionary, type Locale, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
-import { bookingHref, encodedEmail, whatsappHref } from "../../lib/contact.ts";
 import EmailLink from "../EmailLink.astro";
 import Link from "../Link.astro";
 
@@ -14,25 +12,13 @@ const t = getDictionary(locale);
 const copy = t.privacy;
 
 /** Change this date whenever the note changes. */
-const updated = new Date("2026-10-28").toLocaleDateString(locale, {
+const updated = new Date("2026-12-27").toLocaleDateString(locale, {
   dateStyle: "long",
   timeZone: "UTC",
 });
 
-// Only the channels that are live on the site are described.
-const whatsapp = whatsappHref(copy.rights.whatsappMessage);
-const channels = [
-  whatsapp && copy.contact.whatsapp,
-  bookingHref() && copy.contact.booking,
-  encodedEmail() && copy.contact.email,
-  PUBLIC_FORM_ENDPOINT && copy.contact.form,
-].filter((c) => !!c);
-
 const services = [
-  { name: "WhatsApp (Meta)", href: "https://www.whatsapp.com/legal/privacy-policy" },
-  { name: "Google", href: "https://policies.google.com/privacy" },
   { name: "Zoho Mail", href: "https://www.zoho.com/privacy.html" },
-  { name: "Stripe", href: "https://stripe.com/privacy" },
   { name: "Cloudflare", href: "https://www.cloudflare.com/privacypolicy/" },
 ];
 const heading = "mt-12 text-2xl sm:text-3xl";
@@ -53,32 +39,14 @@ const heading = "mt-12 text-2xl sm:text-3xl";
     <div class="mt-4 space-y-4">{copy.site.paragraphs.map((p) => <p>{p}</p>)}</div>
 
     <h2 class={heading}>{copy.contact.h2}</h2>
-    <p class="mt-4">{copy.contact.intro}</p>
-    <ul class="mt-4 list-disc space-y-2 pl-6">
-      {
-        channels.map((c) => (
-          <li>
-            <strong>{c.label}</strong>{t.colon} {c.body}
-          </li>
-        ))
-      }
-    </ul>
-
-    <h2 class={heading}>{copy.work.h2}</h2>
-    <div class="mt-4 space-y-4">{copy.work.paragraphs.map((p) => <p>{p}</p>)}</div>
-
-    <h2 class={heading}>{copy.use.h2}</h2>
-    <p class="mt-4">{copy.use.body}</p>
+    <p class="mt-4">{copy.contact.body}</p>
 
     <h2 class={heading}>{copy.keep.h2}</h2>
     <p class="mt-4">{copy.keep.body}</p>
 
     <h2 class={heading}>{copy.rights.h2}</h2>
     <p class="mt-4">{copy.rights.body}</p>
-    <ul class="mt-4 space-y-2">
-      {whatsapp && <li><Link href={whatsapp}>{t.cta.whatsapp}</Link></li>}
-      <li><EmailLink>{t.cta.email}</EmailLink></li>
-    </ul>
+    <p class="mt-4"><EmailLink locale={locale}>{t.cta.email}</EmailLink></p>
 
     <h2 class={heading}>{copy.services.h2}</h2>
     <p class="mt-4">{copy.services.intro}</p>

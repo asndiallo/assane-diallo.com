@@ -49,12 +49,6 @@ export default defineConfig({
     schema: {
       // Build-time only: include case studies marked `draft: true` (PR previews).
       SHOW_DRAFTS: envField.boolean({ context: "server", access: "public", default: false }),
-      PUBLIC_FORM_ENDPOINT: envField.string({
-        context: "client",
-        access: "public",
-        optional: true,
-        url: true,
-      }),
       PUBLIC_ANALYTICS: envField.enum({
         context: "client",
         access: "public",

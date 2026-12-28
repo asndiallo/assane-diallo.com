@@ -2,26 +2,21 @@
 import { type CollectionEntry, render } from "astro:content";
 import { getDictionary, staticRoutes } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
-import { entryAlternates, entryLocale, entryPath, sibling } from "../../lib/content.ts";
+import { entryAlternates, entryLocale, entryPath } from "../../lib/content.ts";
 import { ogCards, ogProps } from "../../lib/og.ts";
 import { articleSchema, breadcrumbSchema } from "../../lib/schema.ts";
-import CtaWhatsApp from "../CtaWhatsApp.astro";
 import ListingCard from "../ListingCard.astro";
 
 interface Props {
   entry: CollectionEntry<"guides">;
 }
 const { entry } = Astro.props;
-const { title, description, h1, lead, published, reviewed, draft, summary, listing } = entry.data;
+const { title, label, description, h1, lead, published, reviewed, draft, summary, listing } = entry.data;
 const locale = entryLocale(entry);
 const t = getDictionary(locale);
 const { Content, headings } = await render(entry);
 const alternates = await entryAlternates("guides", entry);
 
-// A guide belongs to a business type: same key, same locale. The build fails without one.
-const vertical = await sibling("verticals", entry);
-if (!vertical) throw new Error(`Guide ${entry.id} has no matching business type page`);
-const verticalUrl = entryPath("verticals", vertical);
 const reviewedText = reviewed.toLocaleDateString(locale, { dateStyle: "long", timeZone: "UTC" });
 
 // Jump links: the guide's own sections, not the Sources heading.
@@ -39,9 +34,8 @@ const article = articleSchema({
   dateModified: reviewed,
 });
 const breadcrumbs = breadcrumbSchema(locale, [
-  { name: t.guide.types, path: staticRoutes.verticals[locale] },
-  { name: vertical.data.name, path: verticalUrl },
-  { name: h1, path: guidePath },
+  { name: t.resources.h1, path: staticRoutes.resources[locale] },
+  { name: label, path: guidePath },
 ]);
 const boxH2 = "text-2xl";
 ---
@@ -58,7 +52,7 @@ const boxH2 = "text-2xl";
   jsonLd={[article, breadcrumbs]}
 >
   <p class="mt-4 text-sm text-muted" data-draft={draft || undefined}>
-    {t.guide.reviewed(reviewedText)} <a href={verticalUrl}>{t.guide.back(vertical.data.name)}</a>
+    {t.guide.reviewed(reviewedText)} <a href={staticRoutes.resources[locale]}>{t.footer.groups.allResources}</a>
   </p>
 
   <div class="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
@@ -72,7 +66,7 @@ const boxH2 = "text-2xl";
         <h2 id="anatomy" class:list={[boxH2, "md:col-span-2"]}>{t.guide.anatomy.h2}</h2>
         <figure class="max-w-[22rem]">
           <div aria-hidden="true">
-            <ListingCard t={t} example={listing} markers />
+            <ListingCard t={t} example={listing} />
           </div>
           <figcaption class="mt-4 text-sm text-muted">{t.guide.anatomy.caption}</figcaption>
         </figure>
@@ -91,10 +85,7 @@ const boxH2 = "text-2xl";
       <section class="mt-16 rounded-2xl bg-wash p-6 sm:p-10">
         <h2 class="text-3xl">{t.guide.nextH2}</h2>
         <p class="measure mt-4">{t.guide.next}</p>
-        <div class="mt-6 flex flex-wrap gap-4">
-          <CtaWhatsApp t={t} />
-          <a class="btn btn-secondary" href={staticRoutes.checklist[locale]}>{t.guide.checklist}</a>
-        </div>
+        <p class="mt-6"><a class="btn btn-secondary" href={staticRoutes.checklist[locale]}>{t.guide.checklist}</a></p>
       </section>
     </div>
 

@@ -1,7 +1,6 @@
 ---
 business: Djidiawax
 location: Boutique en ligne en France
-vertical: online-shop
 status: in-progress
 homepage: false
 summary: "Une boutique de mode refaite pour le téléphone : pages 10 fois plus légères, paiement corrigé, avis avec photos, Google mieux guidé. Résultats à venir."

@@ -118,7 +118,7 @@ const checks: Check[] = [
   {
     name: "canonical and og:url tags use the canonical domain",
     run: () => {
-      for (const path of ["/", "/engineering/", "/fr/"]) {
+      for (const path of ["/", "/about/", "/fr/"]) {
         const res = curl(`${apex}${path}`);
         const { body } = res;
         if (res.status !== 200) return `${path} got ${shown(res)}`;

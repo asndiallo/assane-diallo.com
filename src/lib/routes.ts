@@ -13,7 +13,7 @@ export interface PageGroup {
  * entry's markdown file, its main content. Static pages get none: their copy lives in shared
  * dictionaries, so no file date says when that one page changed.
  */
-async function collectionGroups(collection: "work" | "verticals" | "guides"): Promise<PageGroup[]> {
+async function collectionGroups(collection: "work" | "guides"): Promise<PageGroup[]> {
   const groups = new Map<string, PageGroup>();
   for (const entry of await getVisible(collection)) {
     const group = groups.get(entryKey(entry)) ?? { paths: {}, lastmod: {} };
@@ -30,13 +30,11 @@ const staticGroup = (paths: Alternates): PageGroup => ({ paths, lastmod: {} });
 
 /**
  * Every indexable page with its translations. Feeds the sitemap, which feeds the smoke tests.
- * noindex pages (404, thanks) are left out.
+ * The noindex 404 page is left out.
  */
 export async function getPageGroups(): Promise<PageGroup[]> {
   return [
     staticGroup(staticRoutes.home),
-    staticGroup(staticRoutes.verticals),
-    ...(await collectionGroups("verticals")),
     ...(await collectionGroups("guides")),
     staticGroup(staticRoutes.resources),
     staticGroup(staticRoutes.checklist),
@@ -44,8 +42,6 @@ export async function getPageGroups(): Promise<PageGroup[]> {
     staticGroup(staticRoutes.work),
     ...(await collectionGroups("work")),
     staticGroup(staticRoutes.about),
-    staticGroup(staticRoutes.engineering),
     staticGroup(staticRoutes.privacy),
-    staticGroup(staticRoutes.terms),
   ];
 }

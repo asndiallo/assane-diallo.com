@@ -7,7 +7,6 @@ import {
   locales,
   staticRoutes,
 } from "../i18n/index.ts";
-import CtaWhatsApp from "./CtaWhatsApp.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
@@ -20,11 +19,11 @@ const other = locales.find((l) => l !== locale) ?? locale;
 // The same page in the other language, or that language's home page if it has no translation.
 const switchHref = alternates[other] ?? staticRoutes.home[other];
 
-// `section`: pages under this URL (a business type, a case study) also mark the link as current.
+// `section`: pages under this URL (a case study) also mark the link as current.
 const links = [
-  { href: staticRoutes.verticals[locale], label: t.nav.verticals, section: true },
-  { href: homeAnchor(locale, "pricing"), label: t.nav.pricing, section: false },
+  { href: homeAnchor(locale, "projects"), label: t.nav.projects, section: false },
   { href: staticRoutes.work[locale], label: t.nav.work, section: true },
+  { href: staticRoutes.resources[locale], label: t.nav.resources, section: true },
   { href: staticRoutes.about[locale], label: t.nav.about, section: false },
 ];
 const path = Astro.url.pathname;
@@ -39,9 +38,8 @@ const active = "font-semibold text-brand underline decoration-2 underline-offset
 
 <header class="border-b border-line">
   <!--
-    Below lg: row 1 = name + language + theme + check-up button, row 2 = nav. lg and up: one row.
-    Under 640px the check-up button is the WhatsApp icon (its label stays as the accessible name);
-    under 380px the language link shows "FR"/"EN" (its aria-label is the full name).
+    Below lg: row 1 = name + language + theme, row 2 = nav. lg and up: one row.
+    Under 380px the language link shows "FR"/"EN" (its aria-label is the full name).
     DOM order (name, nav, controls) is the reading and focus order; only the layout changes.
   -->
   <div class="container-page flex flex-wrap items-center gap-x-6 py-2 lg:flex-nowrap lg:py-3">
@@ -83,12 +81,6 @@ const active = "font-semibold text-brand underline decoration-2 underline-offset
         ></a
       >
       <ThemeToggle t={t} />
-      <CtaWhatsApp
-        t={t}
-        label={t.nav.cta}
-        labelClass="max-sm:sr-only"
-        class="min-h-10 shrink-0 px-4 py-2 text-sm max-sm:w-10 max-sm:px-0"
-      />
     </div>
   </div>
 </header>

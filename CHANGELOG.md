@@ -9,6 +9,19 @@ merge date.
 
 ## [Unreleased]
 
+### Changed
+
+- The site is a software engineering portfolio again (PLAN.md D44). The home page shows projects,
+  client work and contact by email, now in French too; `/engineering/` redirects to it. About and
+  the privacy page are rewritten to match, and structured data describes a person, not a business.
+- Guides, the checklist and the review-link page keep their URLs, without the check-up offer.
+- Dependabot opens its version updates monthly instead of weekly.
+
+### Removed
+
+- Packages, prices, terms, business-type pages (each redirects to its guide), and the WhatsApp,
+  booking, contact form, Facebook and Instagram links.
+
 ### Added
 
 - PLAN.md §12 and D43: the credential check each client in a held business type (home health

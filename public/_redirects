@@ -2,7 +2,30 @@
 # Docs: https://developers.cloudflare.com/workers/static-assets/redirects/
 # The old portfolio's about page (removed in Nov 2024).
 /about.html /about/ 301
-# French home services page renamed on 2026-11-12: "dépannage et entretien" (repair and
-# maintenance) left out cleaners and handymen. Keep the old address and its guide working.
-/fr/pour/depannage-et-entretien /fr/pour/services-a-domicile/ 301
-/fr/pour/depannage-et-entretien/* /fr/pour/services-a-domicile/:splat 301
+# The engineering page became the home page on the return to a portfolio (PLAN.md D44).
+/engineering / 301
+/engineering/ / 301
+# Business-type pages are gone (PLAN.md D44): each one goes to its free guide.
+/for /resources/ 301
+/for/ /resources/ 301
+/fr/pour /fr/ressources/ 301
+/fr/pour/ /fr/ressources/ 301
+/for/braiding-salons /for/braiding-salons/guide/ 301
+/for/braiding-salons/ /for/braiding-salons/guide/ 301
+/for/restaurants /for/restaurants/guide/ 301
+/for/restaurants/ /for/restaurants/guide/ 301
+/for/home-services /for/home-services/guide/ 301
+/for/home-services/ /for/home-services/guide/ 301
+/for/auto-repair /for/auto-repair/guide/ 301
+/for/auto-repair/ /for/auto-repair/guide/ 301
+/fr/pour/salons-de-tresses /fr/pour/salons-de-tresses/guide/ 301
+/fr/pour/salons-de-tresses/ /fr/pour/salons-de-tresses/guide/ 301
+/fr/pour/restaurants /fr/pour/restaurants/guide/ 301
+/fr/pour/restaurants/ /fr/pour/restaurants/guide/ 301
+/fr/pour/services-a-domicile /fr/pour/services-a-domicile/guide/ 301
+/fr/pour/services-a-domicile/ /fr/pour/services-a-domicile/guide/ 301
+/fr/pour/garages /fr/pour/garages/guide/ 301
+/fr/pour/garages/ /fr/pour/garages/guide/ 301
+# French home services guide, renamed on 2026-11-12.
+/fr/pour/depannage-et-entretien /fr/pour/services-a-domicile/guide/ 301
+/fr/pour/depannage-et-entretien/* /fr/pour/services-a-domicile/guide/ 301

@@ -3,6 +3,18 @@
 `pnpm build` prints every `[TODO]` still visible on the site. Keep this list in sync with it.
 The site shouldn't go live (manual deploy) until the **Before launch** section is done.
 
+## Back to a portfolio (2026-12-27, PLAN.md D44)
+
+This replaces every open item below about packages, prices, terms, Stripe, business-type pages,
+WhatsApp and the contact form.
+
+- [ ] **Before merging:** deactivate the 4 Stripe payment links and remove the terms URL in Stripe
+      (Settings → Business → Public details). `/terms/` no longer exists.
+- [ ] Approve the new copy, EN and FR: home, About, privacy (the French project descriptions are new)
+- [ ] Turn off the Google Calendar booking page, and decide whether to keep the WhatsApp line
+- [ ] Update the Facebook and Instagram pages, or close them. The site no longer links to them
+- [ ] Optional: add newer projects, for example the prospecting tool (its repository is private)
+
 ## Before launch: done (confirmed by Assane on 2026-10-18; site live the same day)
 
 ### Contact facts (`src/config.ts`)
