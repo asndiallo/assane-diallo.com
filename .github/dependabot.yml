@@ -6,8 +6,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/New_York
     # Wait before proposing a fresh release: compromised packages are usually caught within days.
@@ -38,8 +37,7 @@ updates:
   - package-ecosystem: github-actions
     directories: ["/", "/.github/actions/setup"]
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: America/New_York
     cooldown:
